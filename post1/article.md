@@ -1,9 +1,9 @@
 <!--
 POST — MEDIUM PUBLISHING METADATA (not article prose)
-Status: GATE B — REVISED HUMAN REVIEW / not published
-Revision: 2026-11-20 — copy-edit pass: Unicode subscripts, notation consistency, photon-result exactness, citations, metadata/image alignment
+Status: GATE B — VALIDATOR-READY REVIEW / not published
+Revision: 2026-11-27 — validator compatibility, heading hierarchy, image credits, mathtext equations
 Medium title: Light Is Heavy
-Medium subtitle: Why light in an accelerating cavity pushes harder on the lower mirror — and why classical electromagnetism already knows the answer
+Medium subtitle: Why a bouncing photon adds weight to a box — and how classical electromagnetism already explains it
 Medium topics (choose up to five):
   - Physics
   - Special Relativity
@@ -13,17 +13,17 @@ Medium topics (choose up to five):
 SEO title: Why Light in an Accelerating Box Has Weight
 SEO description: Confine light between mirrors, accelerate the box, and discover why its energy contributes weight — without needing a photon model.
 Suggested preview title: Light Is Heavy
-Suggested preview subtitle: A box of light, two clocks, and an unexpectedly classical answer
+Suggested preview subtitle: Why a bouncing photon adds weight to a box — and how classical electromagnetism already explains it
 Publication: Science Spectrum (select at publishing time, if approved)
 Canonical URL: [leave blank unless an earlier original is the canonical source]
 Featured image: post1_feature_modepattern.png
-Featured-image caption: A standing wave in an accelerating cavity, compressed toward the bottom. Conceptual illustration, not a computed field map. Image by author.
+Featured-image caption: A standing wave in an accelerating cavity, compressed toward the bottom. Conceptual illustration, not a computed field map.
 Featured-image alt text: A dark-background illustration showing eight glowing bands of a standing electromagnetic wave between two horizontal mirrors. The bands become progressively closer together and brighter toward the bottom, changing from purple to orange and yellow.
 Suggested excerpt: Light has no invariant mass, yet a box containing light is harder to accelerate. When we follow the reflections between two accelerating mirrors, the lower mirror feels a stronger local push. Comparing the forces correctly leads to the familiar E/c². More surprisingly, a classical Maxwell standing wave produces the same effect, with no photons required.
 -->
 
 # Light Is Heavy
-## Why light in an accelerating cavity pushes harder on the lower mirror, and why classical electromagnetism already knows the answer
+### Why a bouncing photon adds weight to a box — and how classical electromagnetism already explains it
 
 ![Feature image](post1_feature_modepattern.png)
 > Caption: A standing wave in an accelerating cavity, compressed toward the bottom. Conceptual illustration, not a computed field map.
@@ -48,7 +48,12 @@ The spacetime interval between nearby events is then
 
 $$
 ds^2=-N(x)^2c^2d\tau^2+dx^2
-\qquad N(x)=1-\frac{ax}{c^2}
+$$
+
+with 
+
+$$
+N(x)=1-\frac{ax}{c^2}
 $$
 
 This is still flat spacetime: Rindler coordinates describe accelerated observers, not spacetime curvature. We require the dimensionless quantity ε = *ah*/*c*² to be less than one. This keeps both mirrors within the same Rindler region, where light can travel between them.
@@ -58,8 +63,7 @@ This is still flat spacetime: Rindler coordinates describe accelerated observers
 The quantity *N*(*x*) tells us how the local clocks compare at different positions in the cavity. During the same interval of top-clock time, a clock at the bottom records slightly less elapsed time.
 
 $$
-d\tau_{\mathrm{bottom}}=(1-\varepsilon)\,d\tau_{\mathrm{top}}
-\qquad \varepsilon\equiv\frac{ah}{c^2}
+d\tau_{\mathrm{bottom}}=(1-\varepsilon)\,d\tau_{\mathrm{top}} \qquad \varepsilon\equiv\frac{ah}{c^2}
 $$
 
 The proper acceleration at position *x* is *a*/*N*(*x*), so the lower mirror accelerates slightly more strongly.
@@ -67,6 +71,7 @@ The proper acceleration at position *x* is *a*/*N*(*x*), so the lower mirror acc
 ![Figure 1](post1_figure1.png)
 > Caption: Figure 1. A Born-rigid box accelerating upward. Left: light travels both upward and downward between two mirrors that maintain a fixed proper separation. Right: an inertial spacetime diagram shows the two mirror worldlines as different hyperbolae, drawn over the same interval of top-clock time, and the past and future Rindler horizons as dotted lines. The lower mirror has the larger proper acceleration. ε = 0.27 is exaggerated for clarity. Image by author.
 > Alt text: Left, an upright cavity with arrows showing light travelling both upward and downward, and labels for the unequal accelerations and ε = ah/c². Right, a spacetime diagram with a blue hyperbola for the top mirror, an orange hyperbola for the bottom mirror, and two dotted diagonal Rindler horizons. There are no light paths or constant-Rindler-time guide lines in the spacetime panel.
+> Source: Image by author.
 
 Now imagine a photon bouncing up and down between the mirrors. Each impact causes a recoil. We want the net force exerted on the box, measured with respect to one observer, and the energy that observer assigns to the light. We need to know how hard the photon kicks each mirror and how often the kicks arrive. The metric gives us both the travel time and the relation between the two clocks.
 
@@ -105,8 +110,7 @@ Two local factors change the force. First, each impact on the bottom mirror tran
 Second, the bottom clock runs more slowly. The same series of bounces arrives at a rate 1/(1 − ε) times higher per bottom-clock second.
 
 $$
-\frac{F_{\mathrm{bottom}}^{\mathrm{local}}}{F_{\mathrm{top}}^{\mathrm{local}}}
-=\frac{1}{(1-\varepsilon)^2}
+\frac{F_{\mathrm{bottom}}^{\mathrm{local}}}{F_{\mathrm{top}}^{\mathrm{local}}} =\frac{1}{(1-\varepsilon)^2}
 $$
 
 So a local observer attached to the bottom mirror registers a larger force.
@@ -116,7 +120,7 @@ It might seem natural to subtract the two local force readings. But they are mad
 That gives the third factor. Suppose the cavity is supported at its top. A stationary mechanical connection transmits the lower force upward with a factor 1 − ε [3]. The bottom force must therefore be multiplied by 1 − ε before we compare it with the top force.
 
 $$
-\frac{F_{\mathrm{bottom}}^{\mathrm{top\ referred}}}{F_{\mathrm{top}}^{\mathrm{local}}}=\frac{1}{1-\varepsilon}
+\frac{F_{\mathrm{bottom}}^{\mathrm{top}}}{F_{\mathrm{top}}^{\mathrm{local}}}=\frac{1}{1-\varepsilon}
 $$
 
 A single support at the top does not simply subtract readings made with two different clocks. Figure 2 keeps the three factors separate.
@@ -124,14 +128,12 @@ A single support at the top does not simply subtract readings made with two diff
 ![Figure 2](post1_figure2.png)
 > Caption: Figure 2. Three factors change the comparison between the top and bottom mirror forces. The momentum per reflection and the number of reflections per local second each grow by 1/(1 − ε). Transmitting the lower force to the top support contributes a factor 1 − ε. Their product is 1/(1 − ε), shown beneath the charts. The example uses ε = 0.18, exaggerated for visibility. Image by author.
 > Alt text: Three bar charts compare a reference of one with the factors for local momentum per bounce, local bounce rate and force transmitted to the top support. The first two factors are 1.220, the third is 0.820, and the net top-referred bottom-to-top factor is 1.220.
+> Source: Image by author.
 
-Each reflection at the top transfers 2*E*ₜ/*c* upward to the mirror. Each reflection at the bottom transfers 2*E*ₜ/[*c*(1 − ε)] downward when referred to the top. Averaging over one full round trip, the net force exerted by the light on the box, referred to the top support and with upward positive, is
+Each reflection at the top transfers 2*E*ₜ/*c* upward to the mirror. Each reflection at the bottom transfers 2*E*ₜ/[*c*(1 − ε)] downward when referred to the top. The net force exerted by the light on the box, averaged over one full round trip, referred to the top support and with upward positive, is
 
 $$
-F_{\mathrm{light}}
-=\frac{2E_t/c}{2T}
--\frac{2E_t/[c(1-\varepsilon)]}{2T}
-=-\frac{E_t}{cT}\frac{\varepsilon}{1-\varepsilon}
+F_{\mathrm{light}} =\frac{2E_t/c}{2T} -\frac{2E_t/[c(1-\varepsilon)]}{2T} =-\frac{E_t}{cT}\frac{\varepsilon}{1-\varepsilon}
 $$
 
 For a cavity small compared with *c*²/*a*, we have ε ≪ 1 and *T* ≈ *h*/*c*. Therefore
@@ -146,11 +148,10 @@ $$
 m_{\mathrm{light}}=\frac{E_t}{c^2}
 $$
 
-The only approximation here is using *E*ₜ for the light's energy. We can remove it. The photon spends a top-clock time *dx*/(*cN*) in each slice *dx*, out of *T* per one-way trip, and there carries local energy *E*ₜ/*N*. Its time-averaged, locally measured energy is therefore
+The only approximation here is using *E*ₜ for the light's energy. The photon spends a top-clock time *dx*/(*cN*) in each slice *dx*, out of *T* per one-way trip, and there carries local energy *E*ₜ/*N*. Its time-averaged, locally measured energy is therefore
 
 $$
-\langle E\rangle=\int_0^h\frac{E_t}{N(x)}\,\frac{dx}{cN(x)\,T}
-=\frac{E_t}{cT}\,\frac{c^2}{a}\,\frac{\varepsilon}{1-\varepsilon}
+\langle E\rangle=\int_0^h\frac{E_t}{N(x)}\,\frac{dx}{cN(x)\,T} =\frac{E_t}{cT}\,\frac{c^2}{a}\,\frac{\varepsilon}{1-\varepsilon}
 $$
 
 and the exact force we found above is simply −*a*⟨*E*⟩/*c*². Notice the weighting: one factor 1/*N* from the blueshift and one from the time the photon lingers lower down, so the photon's average energy is distributed as 1/*N*². We will meet that profile again. This shows why confined light adds energy divided by *c*² to the inertia of the complete box, as Van der Mark and 't Hooft explained [1].
@@ -161,20 +162,18 @@ The walls also carry mechanical stress, which matters for the inertia of the clo
 
 So far, we have followed the light as a particle bouncing between mirrors. That was convenient, but was it necessary?
 
-Now replace the photon with a classical electromagnetic standing wave. The cavity is again accelerating upward, and the mirrors stay at fixed positions in the coordinates we have chosen. Light cannot simply have the same standing-wave shape as in an inertial box: the lower part of the cavity measures time differently.
+Let's replace the photon with a classical electromagnetic standing wave. The cavity is again accelerating upward, and the mirrors stay at fixed positions in the coordinates we have chosen. Light cannot simply have the same standing-wave shape as in an inertial box: the lower part of the cavity measures time differently.
 
 The trick is to measure distances by the time light takes to cross them. Define the optical coordinate
 
 $$
-\xi(x)=\int_0^x\frac{dx'}{N(x')}
-=-\frac{c^2}{a}\ln N(x)
+\xi(x)=\int_0^x\frac{dx'}{N(x')} =-\frac{c^2}{a}\ln N(x)
 $$
 
 Written in the physical distance *x*, Maxwell's equation for a wave travelling straight up and down picks up extra factors of *N*. Written in ξ and τ, it becomes the ordinary one-dimensional wave equation again. A standing-wave solution for the transverse vector potential *A* (pointing horizontally, along the mirrors) is simply
 
 $$
-A(x,\tau)=A_0\sin\!\big[k\xi(x)\big]\cos(\omega\tau)
-\qquad \omega=ck
+A(x,\tau)=A_0\sin(k\xi(x))\cos(\omega\tau) \qquad \omega=ck
 $$
 
 We choose the wave number so that *k*ξ(*h*) is an integer multiple of π, placing nodes at both mirrors. There is nothing unusual about a sine wave in optical distance. What looks unusual is that, when we draw it against the ruler distance *x*, the wave is skewed. Because one unit of physical distance corresponds to progressively more optical distance toward the bottom, successive nodes become closer together in physical space. The wave is squeezed toward the bottom.
@@ -182,14 +181,14 @@ We choose the wave number so that *k*ξ(*h*) is an integer multiple of π, placi
 ![Figure 3](post1_figure3.png)
 > Caption: Figure 3. The fourth standing-wave mode in a cavity at rest (left) and an accelerating cavity (right), plotted against physical distance. Nodes equally spaced in optical coordinate ξ crowd toward the bottom when viewed against *x*. The example uses ε = 0.55 to make the skew visible. The curves show the vector potential, not the electromagnetic energy density. Image by author.
 > Alt text: Two side-by-side plots show an ordinary standing-wave sine curve with equally spaced nodes and a Rindler standing wave whose nodes crowd increasingly toward the bottom mirror. The top and bottom positions are marked and the node positions compared.
+> Source: Image by author.
 
 But does this skewed classical wave push on the mirrors in the same way as our bouncing photon? At a perfectly conducting mirror, the electromagnetic pressure is supplied by the magnetic field. That field is determined by how rapidly the vector potential changes with position. And we have just discovered that our sine wave changes increasingly rapidly toward the bottom of the box.
 
 Taking the spatial derivative introduces a factor 1/*N*(*x*) into the magnetic field. Since electromagnetic pressure is proportional to the square of that field, the lower mirror experiences a greater local force:
 
 $$
-\frac{F_{\mathrm{bottom}}^{\mathrm{local}}}{F_{\mathrm{top}}^{\mathrm{local}}}
-=\frac{1}{(1-\varepsilon)^2}
+\frac{F_{\mathrm{bottom}}^{\mathrm{local}}}{F_{\mathrm{top}}^{\mathrm{local}}} =\frac{1}{(1-\varepsilon)^2}
 $$
 
 That is precisely the local force ratio we obtained from the bouncing-photon argument. The classical wave pushes harder on the lower mirror, without any photon assumption.
@@ -207,15 +206,14 @@ Energy density depends on the square of the electric and magnetic fields. During
 We obtain
 
 $$
-\overline u(x)=\frac{u_0}{N(x)^2}
-\qquad u_0=\frac{A_0^2\omega^2}{4\mu_0c^2}
+\overline{u}(x)=\frac{u_0}{N(x)^2} \qquad u_0=\frac{A_0^2\omega^2}{4\mu_0c^2}
 $$
 
 The time-averaged energy density is therefore not a squared sine wave. It is a smooth curve, increasing toward the lower mirror — the same 1/*N*² profile we found for the bouncing photon. The sine sets the nodes; the local clock and spatial derivatives give the field amplitudes their rising envelope.
 
 We have discovered two consequences of acceleration in the same classical electromagnetic solution. The standing wave is skewed: its nodes move closer together toward the bottom. Its average energy density is also uneven: more locally measured electromagnetic energy is found near the bottom.
 
-The pressure comparison now becomes the final test. At either perfectly conducting mirror, the cycle-averaged magnetic pressure equals the local electromagnetic energy density. Because that density grows toward the bottom, the lower mirror feels a stronger force. We refer that lower force to the top support by multiplying it by 1 − ε, and then subtract the two mirror contributions. The difference is exactly the total locally measured field energy multiplied by −*a*/*c*²:
+Now explore the pressure from the light on the mirrors. At either perfectly conducting mirror, the cycle-averaged magnetic pressure equals the local electromagnetic energy density. Because that density grows toward the bottom, the lower mirror feels a stronger force. We refer that lower force to the top support by multiplying it by 1 − ε, and then subtract the two mirror contributions. The difference is exactly the total locally measured field energy multiplied by −*a*/*c*²:
 
 $$
 F_{\mathrm{light}}=-\frac{aE_{\mathrm{em}}}{c^2}\qquad E_{\mathrm{em}}=\int_0^h \overline{u}(x)\,S\,dx
@@ -223,7 +221,7 @@ $$
 
 Here *S* is the mirror area. As with the photon, this equality holds exactly for our stationary, idealized one-dimensional field model, with the force referred to the top support and *E*ₑₘ defined as the integral of locally measured energy density.
 
-We have recovered Einstein's familiar result:
+We have (again) recovered Einstein's familiar result:
 
 $$
 m_{\mathrm{light}}=\frac{E_{\mathrm{em}}}{c^2}
@@ -240,6 +238,7 @@ This is a stationary distribution, not light continuously flowing downward or pi
 ![Figure 4](post1_figure4.png)
 > Caption: Figure 4. Total electromagnetic energy density in the stationary Maxwell standing wave. Left: instantaneous electric-plus-magnetic energy during one cycle; momentary dark patches do not represent permanently empty regions. Right: the average EM energy density rises smoothly toward the bottom as 1/*N*². The exaggerated ε = 0.45 makes the gradient visible. The field remains stationary on average; there is no irreversible downward accumulation. Image by author.
 > Alt text: Left, a time-versus-depth heat map of total electromagnetic energy with shifting dark and bright patches during an oscillation. Right, a smoothly increasing average-energy profile toward the bottom mirror, compared with a uniform baseline at one.
+> Source: Image by author.
 
 
 ## So When Do We Actually Need Photons?
@@ -250,9 +249,7 @@ Then we replaced the bouncing particle with a standing electromagnetic field. Ma
 
 Quantum theory adds genuinely new questions: how the modes are excited in discrete amounts, how photon-number statistics behave, what it means for a cavity to be in its vacuum state, and how different observers define particles. None of those questions was needed to make the classical field contribute to the box's weight.
 
-> **We put light in a box to find out why it has weight. The answer was already in the electromagnetic field**
-
-But an accelerating observer and an inertial observer do not use the same time coordinate. Their definitions of a positive-frequency mode need not agree. What does each observer mean when they say the cavity is empty? That is where the quantum story begins.
+> **We put photons in a box to find out why that adds weight. The answer was already in the classical electromagnetic field.**
 
 Thank you for reading. Please leave a comment, and don't forget to subscribe.
 

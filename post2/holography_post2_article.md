@@ -86,13 +86,16 @@ $$
 
 where *L* is an arbitrary reference length that makes *u* and *v* dimensionless. For light travelling to the right, *x* increases at the same rate as *ct*, so *u* remains constant. For light travelling to the left, *v* remains constant.
 
-We compress *u* and *v* into new light coordinates *U* and *V*. Their sum and difference give us the new vertical coordinate *T* and horizontal coordinate *X*:
+We compress *u* and *v* into new light coordinates *U* and *V*:
 
 $$
-\begin{aligned}
-U&=f(u)\qquad V=f(v)\\[4pt]
-T&=\frac{V+U}{2}\qquad X=\frac{V-U}{2}
-\end{aligned}
+U=f(u)\qquad V=f(v)
+$$
+
+Their sum and difference give us the new vertical coordinate *T* and horizontal coordinate *X*:
+
+$$
+T=\frac{V+U}{2}\qquad X=\frac{V-U}{2}
 $$
 
 For light travelling to the right, *T* − *X* is constant; for light travelling to the left, *T* + *X* is constant. Both directions are still at 45°. Along any future-directed physical path, neither light coordinate can decrease. Compressing them with a strictly increasing function preserves this condition. The result is the diamond in Figure 2b, a **Penrose diagram** of flat spacetime [1].
