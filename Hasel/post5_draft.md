@@ -33,9 +33,9 @@ Suggested excerpt: In 1904, one year before Einstein, Fritz Hasenöhrl calculate
 
 ## Before Einstein
 
-The result we found in *Light Is Heavy* — that radiation in an accelerating cavity contributes inertia in exact proportion to its energy — was not discovered in 1905. Someone had already attempted the same calculation, one year earlier, and arrived at a different answer.
+Einstein published the paper "Does the Inertia of a Body Depend Upon Its Energy-Content?", containing his most famous equation *E=mc2*, in 1905. According to this principle a cavity filled with light would have higher intertia than an empty cavity. But this idea was not discovered in 1905. Someone had already attempted to calculate it, one year earlier, and arrived at a different answer.
 
-Fritz Hasenöhrl was an Austrian physicist who, in 1904, published a series of papers on the inertia of blackbody radiation in a reflecting cavity [1]. He had studied under Ludwig Boltzmann in Vienna, spent a year with Kamerlingh Onnes in Leiden, and returned to Vienna as one of the most admired physics lecturers of his generation. Schrödinger, attending his lectures as a student, later described him as the strongest intellectual influence of his early career. When Boltzmann died in 1906, Hasenöhrl succeeded him as professor of physics in Vienna, with Schrödinger and Hans Thirring among his students.
+Fritz Hasenöhrl was an Austrian physicist who, in 1904, published a series of papers on the inertia of blackbody radiation in a reflecting cavity [1]. He had studied under Ludwig Boltzmann in Vienna, spent a year with Kamerlingh Onnes in Leiden, and returned to Vienna as one of the most admired physics lecturers of his generation. Schrödinger, attending his lectures as a student, later described him as the strongest intellectual influence of his early career. When Boltzmann died in 1906, Hasenöhrl succeeded him as professor of physics in Vienna.
 
 His papers on radiation inertia won him the Haitinger Prize of the Austrian Academy of Sciences. They also produced a result that looked almost, but not quite, like the one Einstein would publish a year later. After correcting an algebraic error in his second paper, Hasenöhrl's mass-energy relation was:
 
@@ -43,20 +43,23 @@ $$
 m = \frac{4}{3}\frac{E}{c^2}
 $$
 
-Hasenöhrl was killed at the Isonzo in 1915. After the war, his work became entangled in an ugly priority dispute: Philipp Lenard, by then the leading voice of antisemitic science in Germany, cited the factor 4/3 as evidence that Einstein had appropriated a German discovery. This article has nothing to do with that claim. Hasenöhrl investigated a specific problem in classical electrodynamics. Einstein established something far more general within special relativity. What makes Hasenöhrl's work interesting is not how close he came to Einstein's equation, but why his answer was different — and what that difference reveals.
+Hasenöhrl was killed fighting in first World War in 1915. 
+His work has had a curious afterlife. After his death, it was appropriated by Philipp Lenard in his campaign against Einstein. Even today, early investigations of electromagnetic inertia are sometimes invoked to challenge Einstein's originality or the validity of relativity itself.
 
-Hasenöhrl considered two thought experiments (Figure 1). In the first, he fills a moving cavity with radiation and calculates the work needed to maintain its velocity against the radiation pressure. In the second, he considers an already-filled cavity undergoing slow acceleration. Both calculations gave a factor that was not unity.
+That is not our purpose here. Quite the opposite: by understanding why Hasenöhrl obtained a different answer, we can appreciate more deeply what *Einstein*'s relativity teaches us about energy, momentum and mechanical stress.
+
+Hasenöhrl considered two thought experiments (Figure 1). In the first, he fills a moving cavity with radiation and calculates the work needed to maintain its velocity against the radiation pressure. In the second, he considers an already-filled cavity undergoing slow acceleration. Both calculations indicate a relation between energy and mass, but give a factor ⁴⁄₃ where it should be 1.
 
 ![Figure 1](figure_01.png)
 > Caption: **Figure 1.** Hasenöhrl's two thought experiments. Left: a moving cavity is filled with radiation from the end caps; Doppler shifts mean the external forces needed to maintain constant velocity differ at the two ends. Right: an already-filled cavity undergoes slow acceleration; the radiation pushes differently on each mirror. In both cases the forces *F*₊ and *F*₋ are independent and act on separate end caps.
 > Alt text: Two schematic diagrams side by side. Left: a rectangular cavity with two end caps labelled A and B; horizontal arrows labelled F+ and F- act outward on the end caps; wavy arrows representing photons cross between the caps. Right: an identical cavity with an acceleration arrow; orange force arrows on each mirror indicate radiation pressure, labelled F_top and F_bottom.
 > Source: Image by author.
 
-## Haven't We Seen This Before?
+## How to get the wrong answer?
 
-We have. In *Light Is Heavy* we placed two mirrors at the ends of an accelerating cavity, with their trajectories maintained by independent actuators in Born-rigid acceleration. Each mirror has its own force gauge and its own clock. We subtract the forces needed to accelerate the empty mirrors themselves, so both gauges read only the radiation-induced forces.
+Let's do a simpler thought experiment. We do not look at thermal radiation, but at photons bouncing back and forth between two mirrors. The trajectories of the mirrors are maintained by independent actuators in constant proper acceleration. Each mirror has its own force gauge and its own clock. We ignore the forces needed to accelerate the empty mirrors themselves, so both gauges read only the radiation-induced forces.
 
-The bottom mirror, sitting deeper in the equivalent gravitational field, experiences a larger momentum kick per reflection and more reflections per local second. With *ε* = *ah*/c² and *N*(*x*) = 1 − *ax*/c²:
+Because at the bottom the photon is blue-shifted, and because the clock at the bottom mirror runs slower this mirror experiences a larger momentum kick per reflection and more reflections per local second. With *ε* = *ah*/c² we find:
 
 $$
 F_b = \frac{F_t}{(1-\varepsilon)^2}
@@ -70,7 +73,15 @@ $$
 F_b - F_t \simeq 2\frac{Ea}{c^2}
 $$
 
-The factor of 2 is the one-dimensional version of Hasenöhrl's 4/3. The conversion is geometrical: for one-dimensional radiation bouncing along the cavity axis, the pressure equals the energy density (*p* = *u*); for isotropic radiation filling three dimensions, it is one-third of the energy density (*p* = *u*/3). The different factors follow directly. The interesting question is not which geometry to use but how either factor becomes unity.
+Using *F* = *ma* we find
+
+$$
+E = 2 \cdot mc^2
+$$
+
+The factor of 2 is the one-dimensional version of Hasenöhrl's 4/3 (belonging to three dimensions). The conversion is geometrical: Light can bounce in three dimensions, and only the dimension in the direction of the acceleration obtains the factor 2. The total effect is 4/3.
+
+> **The question is why this *2* of *4/3* is not unity, as we know it should be from Einstein**
 
 ![Figure 2](figure_02.png)
 > Caption: **Figure 2.** Two independently actuated mirrors with local gauges and clocks. With *ε* = 0.2, the top gauge reads 100 N and the bottom reads 156.25 N. Both readings are correct in their respective local frames.
@@ -82,12 +93,14 @@ The factor of 2 is the one-dimensional version of Hasenöhrl's 4/3. The conversi
 Suppose the bottom observer transmits his gauge reading to the top observer. The number 156.25 N arrives unchanged — transmitting information does not change the measurement.
 
 But the top observer can ask a different question: how much momentum is being transferred to the bottom mirror per second of *my* clock?
-
+*N*(*x*) = 1 − *ax*/c²
 The two clocks are related by
 
 $$
 d\tau_b = N(h)\,d\tau_t
 $$
+
+where we define N*(*x*) = 1 − *ax*/c².
 
 A second at the bottom is shorter than a second at the top. The momentum-transfer rate at the bottom, referred to the top clock, is:
 
