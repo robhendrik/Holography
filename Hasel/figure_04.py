@@ -1,142 +1,36 @@
-"""
-Figure 4 — The suspension experiment.
-Top fixture with two gauges, suspension line to bottom mirror.
-"""
-import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
+from pathlib import Path
+from matplotlib.patches import Rectangle
 
-BG    = '#0d1117'
-WHITE = '#e8e8e8'
-GREY  = '#666677'
-BLUE  = '#4a9eff'
-GREEN = '#52c77a'
-AMBER = '#f0a040'
-MIRROR_COLOR = '#c0c8d8'
-DEVICE_BG    = '#1a2030'
-
-fig, ax = plt.subplots(figsize=(8, 5.5))
-fig.patch.set_facecolor(BG)
-ax.set_facecolor(BG)
-ax.set_xlim(0, 10)
-ax.set_ylim(0, 7.5)
-ax.axis('off')
-
-# --- acceleration arrow ---------------------------------------------------
-ax.annotate('', xy=(9.5, 7.1), xytext=(8.7, 7.1),
-            arrowprops=dict(arrowstyle='->', color=AMBER, lw=2.0))
-ax.text(9.1, 7.35, r'$a$', color=AMBER, fontsize=12, ha='center')
-
-# --- fixture (top support bar) -------------------------------------------
-fix_y = 6.3
-fix = patches.FancyBboxPatch((2.0, fix_y), 6.0, 0.35,
-    boxstyle='round,pad=0.06', linewidth=1.2,
-    edgecolor=GREY, facecolor='#2a2f3a', zorder=3)
-ax.add_patch(fix)
-ax.text(5.0, fix_y + 0.17, 'fixture', color=GREY, fontsize=9,
-        ha='center', va='center', zorder=4)
-
-# Ceiling hatch above fixture
-for xi in np.arange(2.2, 7.8, 0.3):
-    ax.plot([xi, xi - 0.2], [fix_y + 0.35, fix_y + 0.65],
-            color=GREY, lw=1.0, alpha=0.6)
-ax.plot([2.0, 8.0], [fix_y + 0.65, fix_y + 0.65], color=GREY, lw=0.8, alpha=0.5)
-
-# --- top mirror -----------------------------------------------------------
-tm_y = 4.6
-tm = patches.FancyBboxPatch((2.0, tm_y), 6.0, 0.22,
-    boxstyle='round,pad=0.03', linewidth=0,
-    facecolor=MIRROR_COLOR, zorder=3)
-ax.add_patch(tm)
-ax.text(5.0, tm_y + 0.11, 'top mirror', color=BG, fontsize=9,
-        ha='center', va='center', fontweight='bold', zorder=4)
-
-# --- bottom mirror --------------------------------------------------------
-bm_y = 1.5
-bm = patches.FancyBboxPatch((2.0, bm_y), 6.0, 0.22,
-    boxstyle='round,pad=0.03', linewidth=0,
-    facecolor=MIRROR_COLOR, zorder=3)
-ax.add_patch(bm)
-ax.text(5.0, bm_y + 0.11, 'bottom mirror', color=BG, fontsize=9,
-        ha='center', va='center', fontweight='bold', zorder=4)
-
-# --- radiation waves ------------------------------------------------------
-def draw_wave(ax, x, y_start, y_end, color, freq=2.5, amp=0.09):
-    y = np.linspace(y_start, y_end, 300)
-    x_wave = x + amp * np.sin(2 * np.pi * freq * np.linspace(0, 1, 300))
-    ax.plot(x_wave, y, color=color, lw=1.3, alpha=0.8, zorder=2)
-    ax.annotate('', xy=(x_wave[-1], y[-1]),
-                xytext=(x_wave[-3], y[-3]),
-                arrowprops=dict(arrowstyle='->', color=color, lw=1.3))
-
-for xpos, direction in [(3.5, 'up'), (5.0, 'down'), (6.5, 'up')]:
-    if direction == 'up':
-        draw_wave(ax, xpos, bm_y + 0.22, tm_y, BLUE)
+BG='#101b2c'; WHITE='#e8eef5'; BLUE='#75bfff'; GREEN='#81d7b4'; ORANGE='#f6a04b'; MUTED='#a5b4c6'
+fig, axes=plt.subplots(1,2,figsize=(12,6),facecolor=BG)
+fig.subplots_adjust(left=.04,right=.96,top=.83,bottom=.08,wspace=.16)
+fig.suptitle('One cord, two observers',color=WHITE,fontsize=25,y=.96)
+for i,ax in enumerate(axes):
+    ax.set(xlim=(0,10),ylim=(0,8)); ax.axis('off'); ax.set_facecolor(BG)
+    def txt(x,y,s,c=WHITE,size=15): ax.text(x,y,s,color=c,fontsize=size,ha='center',va='center')
+    def arrow(x,y,X,Y,c): ax.annotate('',(X,Y),(x,y),arrowprops=dict(arrowstyle='-|>',color=c,lw=2.4,mutation_scale=16))
+    txt(5,7.6,['Alice — comoving observer','Bob — inertial observer'][i],size=19)
+    ax.add_patch(Rectangle((2.8,5.55),4.4,.32,facecolor='#388b78',edgecolor=GREEN,lw=1.5))
+    arrow(2.8,5.71,1.1,5.71,ORANGE); arrow(7.2,5.71,8.9,5.71,ORANGE)
+    txt(1.7,6.1,r'$-\mathcal{T}$',ORANGE); txt(8.3,6.1,r'$+\mathcal{T}$',ORANGE)
+    if i:
+        arrow(4,6.65,6,6.65,WHITE); txt(5,6.98,r'$v$')
+        arrow(7.5,4.95,2.5,4.95,BLUE)
+        txt(5,4.53,r'Stress energy flux: $pv$',BLUE,14)
+        txt(1.8,4.1,r'$-\mathcal{T}v$',BLUE,13); txt(8.2,4.1,r'$+\mathcal{T}v$',BLUE,13)
     else:
-        draw_wave(ax, xpos, tm_y, bm_y + 0.22, BLUE)
-
-# --- radiation force arrows on mirrors -----------------------------------
-# Top mirror: radiation pushes UP on bottom surface of top mirror
-ax.annotate('', xy=(3.0, tm_y - 0.55), xytext=(3.0, tm_y - 0.05),
-            arrowprops=dict(arrowstyle='<-', color=AMBER, lw=2.0))
-ax.text(3.0, tm_y - 0.75, r'$F_t$', color=AMBER, fontsize=11, ha='center')
-
-# Bottom mirror: radiation pushes DOWN on top surface of bottom mirror
-ax.annotate('', xy=(7.0, bm_y + 0.75), xytext=(7.0, bm_y + 0.25),
-            arrowprops=dict(arrowstyle='<-', color=AMBER, lw=2.0))
-ax.text(7.0, bm_y + 0.9, r'$F_b$', color=AMBER, fontsize=11, ha='center')
-
-# --- suspension line -------------------------------------------------------
-# Runs from fixture (centre-left) down to bottom mirror (centre-left)
-susp_x = 2.9
-ax.plot([susp_x, susp_x], [fix_y, bm_y + 0.22], color=GREEN, lw=2.2, zorder=3,
-        solid_capstyle='round')
-ax.text(susp_x - 0.25, (fix_y + bm_y)/2 + 0.3, 'suspension\nline',
-        color=GREEN, fontsize=8.5, ha='right', va='center')
-
-# --- segment bracket on suspension line ----------------------------------
-seg_y_mid = (fix_y + bm_y) / 2
-seg_h = 0.4
-ax.annotate('', xy=(susp_x + 0.45, seg_y_mid - seg_h/2),
-            xytext=(susp_x + 0.45, seg_y_mid + seg_h/2),
-            arrowprops=dict(arrowstyle='<->', color=GREY, lw=0.9))
-ax.plot([susp_x, susp_x + 0.42], [seg_y_mid + seg_h/2, seg_y_mid + seg_h/2],
-        color=GREY, lw=0.7, linestyle=':')
-ax.plot([susp_x, susp_x + 0.42], [seg_y_mid - seg_h/2, seg_y_mid - seg_h/2],
-        color=GREY, lw=0.7, linestyle=':')
-ax.text(susp_x + 0.55, seg_y_mid, 'segment', color=GREY, fontsize=7.5,
-        ha='left', va='center')
-
-# --- two gauges at the fixture --------------------------------------------
-def draw_gauge_small(ax, cx, cy, label, sublabel, color):
-    circ = patches.Circle((cx, cy), 0.35, linewidth=1.5,
-                           edgecolor=color, facecolor=DEVICE_BG, zorder=5)
-    ax.add_patch(circ)
-    ax.text(cx, cy + 0.07, label, color=color, fontsize=9.5,
-            ha='center', va='center', fontweight='bold', zorder=6)
-    ax.text(cx, cy - 0.16, sublabel, color=GREY, fontsize=7,
-            ha='center', va='center', zorder=6)
-
-# Gauge 1: direct top-mirror force
-draw_gauge_small(ax, 4.3, fix_y + 0.17, '?', 'direct', GREEN)
-ax.text(4.3, fix_y + 0.75, 'direct\ngauge', color=GREEN, fontsize=8,
-        ha='center', va='bottom')
-
-# Gauge 2: suspension line tension
-draw_gauge_small(ax, 5.8, fix_y + 0.17, '?', 'tension', AMBER)
-ax.text(5.8, fix_y + 0.75, 'tension\ngauge', color=AMBER, fontsize=8,
-        ha='center', va='bottom')
-
-# dashed line from suspension line up to tension gauge
-ax.plot([susp_x, 5.45], [fix_y + 0.17, fix_y + 0.17],
-        color=GREY, lw=0.6, linestyle=':', zorder=2)
-
-# Same clock label
-ax.text(5.05, fix_y - 0.35, 'same location, same clock',
-        color=GREY, fontsize=8.5, ha='center', style='italic')
-
-plt.tight_layout(pad=0.5)
-plt.savefig('/sessions/lucid-beautiful-allen/mnt/outputs/figure_04.png',
-            dpi=180, bbox_inches='tight', facecolor=BG)
-print("figure_04.png saved")
-plt.close()
+        txt(5,4.95,'Neither force does work',MUTED,15)
+        txt(5,4.35,r'$S=0,\quad g=0$',BLUE,16)
+    txt(1.3,2.55,r'$T_A=$' if not i else r'$T_B\simeq$',size=19)
+    ax.plot([2.6,2.35,2.35,2.6],[3.5,3.5,1.6,1.6],color=WHITE,lw=1.5)
+    ax.plot([8.5,8.75,8.75,8.5],[3.5,3.5,1.6,1.6],color=WHITE,lw=1.5)
+    if i:
+        for x,y in [(5.6,2.62),(2.65,1.73)]: ax.add_patch(Rectangle((x,y),2.8,.72,color=BLUE,alpha=.12,lw=0))
+    txt(4,3.0,r'$u$',size=20); txt(7,3.0,r'$\beta(u+p)$' if i else '$0$',BLUE if i else MUTED,19)
+    txt(4,2.1,r'$\beta(u+p)$' if i else '$0$',BLUE if i else MUTED,19); txt(7,2.1,r'$p$',GREEN,20)
+    txt(5,.95,r'$p=-\mathcal{T}/A$' if not i else r'$\beta=v/c,\quad S\simeq v(u+p)$',MUTED,15)
+fig.text(.5,.51,'→',color=MUTED,ha='center',va='center',fontsize=27)
+fig.text(.5,.455,'Lorentz\nboost',color=MUTED,ha='center',va='center',fontsize=10)
+fig.text(.5,.035,'Same physical cord • first order in v/c • blue arrow shows only the stress contribution',color=MUTED,ha='center',fontsize=12)
+fig.savefig(Path(__file__).with_suffix('.png'),dpi=200,facecolor=BG)

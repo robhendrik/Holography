@@ -1,88 +1,33 @@
-"""Figure 1 — Hasenöhrl's two thought experiments"""
+"""Hasenöhrl's thermal cavity and the simplified axial model."""
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
-
-BG = '#0d1117'; WHITE = '#e8e8e8'; GREY = '#666677'
-BLUE = '#4a9eff'; AMBER = '#f0a040'; MIRROR = '#c0c8d8'; DBG = '#1a2030'
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
-fig.patch.set_facecolor(BG)
-
-def setup_ax(ax, title):
-    ax.set_facecolor(BG); ax.set_xlim(0,10); ax.set_ylim(0,6); ax.axis('off')
-    ax.set_title(title, color=WHITE, fontsize=11, pad=6)
-
-setup_ax(ax1, 'I.  Filling a moving cavity')
-setup_ax(ax2, 'II.  Accelerating an already-filled cavity')
-
-def cavity_box(ax, label_color=MIRROR):
-    # walls
-    ax.add_patch(patches.FancyBboxPatch((1.5,1.5),7.0,3.0,
-        boxstyle='round,pad=0.08',linewidth=1.2,edgecolor=GREY,facecolor='#111519'))
-    # endcaps
-    ax.add_patch(patches.Rectangle((1.5,1.5),0.25,3.0,color=label_color,zorder=3))
-    ax.add_patch(patches.Rectangle((8.25,1.5),0.25,3.0,color=label_color,zorder=3))
-
-# ---- Left panel: filling --------------------------------------------------
-cavity_box(ax1)
-# velocity arrow
-ax1.annotate('', xy=(9.5,5.3), xytext=(8.5,5.3),
-    arrowprops=dict(arrowstyle='->',color=WHITE,lw=1.8))
-ax1.text(9.0,5.55,'v',color=WHITE,fontsize=11,ha='center')
-
-# photons going right (blue-shifted)
-for y in [2.2,3.0,3.8,4.6]:
-    ax1.annotate('', xy=(7.8,y), xytext=(2.1,y),
-        arrowprops=dict(arrowstyle='-|>',color='#7ac8ff',lw=1.1,
-                        mutation_scale=8))
-# photons going left (red-shifted)
-for y in [2.6,3.4,4.2]:
-    ax1.annotate('', xy=(2.1,y), xytext=(7.8,y),
-        arrowprops=dict(arrowstyle='-|>',color='#ff8080',lw=1.1,
-                        mutation_scale=8))
-
-# external forces
-ax1.annotate('', xy=(0.6,3.0), xytext=(1.4,3.0),
-    arrowprops=dict(arrowstyle='->',color=AMBER,lw=2.0))
-ax1.text(0.3,3.0,'F₋',color=AMBER,fontsize=12,ha='center',va='center')
-ax1.annotate('', xy=(9.4,3.0), xytext=(8.6,3.0),
-    arrowprops=dict(arrowstyle='->',color=AMBER,lw=2.0))
-ax1.text(9.7,3.0,'F₊',color=AMBER,fontsize=12,ha='center',va='center')
-
-# labels
-ax1.text(1.62,2.8,'A',color=BG,fontsize=10,fontweight='bold',va='center')
-ax1.text(8.37,2.8,'B',color=BG,fontsize=10,fontweight='bold',va='center')
-ax1.text(5.0,0.9,'Doppler: blue-shifted right, red-shifted left',
-    color=GREY,fontsize=8.5,ha='center')
-
-# ---- Right panel: accelerating -------------------------------------------
-cavity_box(ax2, label_color='#b0b8c8')
-ax2.annotate('', xy=(9.5,5.3), xytext=(8.5,5.3),
-    arrowprops=dict(arrowstyle='->',color=AMBER,lw=2.0))
-ax2.text(9.0,5.55,'a',color=AMBER,fontsize=11,ha='center')
-
-# radiation bouncing
-for y in [2.2,3.0,3.8,4.6]:
-    ax2.annotate('', xy=(7.8,y), xytext=(2.1,y),
-        arrowprops=dict(arrowstyle='-|>',color=BLUE,lw=1.1,mutation_scale=8))
-for y in [2.6,3.4,4.2]:
-    ax2.annotate('', xy=(2.1,y), xytext=(7.8,y),
-        arrowprops=dict(arrowstyle='-|>',color=BLUE,lw=1.1,mutation_scale=8))
-
-# independent force arrows on each end
-ax2.annotate('', xy=(0.6,3.0), xytext=(1.4,3.0),
-    arrowprops=dict(arrowstyle='->',color=AMBER,lw=2.0))
-ax2.text(0.3,3.2,'F₋',color=AMBER,fontsize=11,ha='center')
-ax2.annotate('', xy=(9.4,3.0), xytext=(8.6,3.0),
-    arrowprops=dict(arrowstyle='->',color=AMBER,lw=2.0))
-ax2.text(9.7,3.2,'F₊',color=AMBER,fontsize=11,ha='center')
-
-ax2.text(5.0,0.9,'Forces on the two end caps are independent',
-    color=GREY,fontsize=8.5,ha='center')
-
-plt.tight_layout(pad=1.2)
-plt.savefig('/sessions/lucid-beautiful-allen/mnt/outputs/figure_01.png',
-            dpi=180,bbox_inches='tight',facecolor=BG)
-print("figure_01.png saved")
-plt.close()
+from matplotlib.patches import Rectangle
+BG='#0d1117'; WHITE='#e8e8e8'; GREY='#929baa'; BLUE='#4a9eff'; AMBER='#f0a040'; MIRROR='#c0c8d8'
+fig, axes=plt.subplots(1,2,figsize=(10,6),facecolor=BG)
+for ax,title,sub in zip(axes,["Hasenöhrl's thermal cavity",'Our one-dimensional model'],['Reflecting walls · blackbody end caps','Two independently supported mirrors']):
+    ax.set(xlim=(0,8),ylim=(0,10),aspect='equal'); ax.axis('off')
+    ax.text(4,9.6,title,ha='center',color=WHITE,fontsize=14,weight='bold')
+    ax.text(4,.35,sub,ha='center',color=GREY,fontsize=10)
+    for y,dy,label in [(7.6,1,r'$F_t$'),(2.4,-1.25,r'$F_b$')]:
+        ax.annotate('',(4,y+dy),(4,y),arrowprops=dict(arrowstyle='-|>',color=AMBER,lw=2,mutation_scale=15))
+        ax.text(4.35,y+dy*.65,label,color=AMBER,fontsize=13,va='center')
+    ax.annotate('',(7,6),(7,4.2),arrowprops=dict(arrowstyle='-|>',color=WHITE,lw=2,mutation_scale=15))
+    ax.text(7,6.2,r'$a$',color=WHITE,ha='center',fontsize=14)
+    for y in [2.4,7.6]:
+        ax.add_patch(Rectangle((2.3,y-.12),3.4,.24,facecolor=MIRROR,edgecolor=WHITE,lw=.7,zorder=4))
+ax=axes[0]
+ax.add_patch(Rectangle((2.3,2.52),3.4,4.96,facecolor='#111925',edgecolor=GREY,lw=1.5))
+rng=np.random.default_rng(42)
+for i in range(28):
+    x=rng.uniform(2.8,5.2); y=rng.uniform(3,7); theta=rng.uniform(0,2*np.pi); l=rng.uniform(.35,.7)
+    dx=l*np.cos(theta); dy=l*np.sin(theta)
+    ax.annotate('',(x+dx/2,y+dy/2),(x-dx/2,y-dy/2),arrowprops=dict(arrowstyle='-|>',color=BLUE,lw=1.2,mutation_scale=9))
+ax=axes[1]
+for x,ys,ye in [(3.65,2.55,7.45),(4.35,7.45,2.55)]:
+    t=np.linspace(0,1,400); y=ys+(ye-ys)*t; xx=x+.11*np.sin(2*np.pi*7*t)
+    ax.plot(xx,y,color=BLUE,lw=1.7); ax.annotate('',(xx[-1],y[-1]),(xx[-18],y[-18]),arrowprops=dict(arrowstyle='-|>',color=BLUE,lw=1.5))
+for y in [2.55,7.45]: ax.plot([3.65,4.35],[y,y],color=BLUE,ls=':',lw=1)
+fig.subplots_adjust(left=.025,right=.975,bottom=.03,top=.97,wspace=.06)
+fig.savefig(Path(__file__).with_suffix('.png'),dpi=220,facecolor=BG,bbox_inches='tight',pad_inches=.15)
+plt.close(fig)

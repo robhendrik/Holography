@@ -1,106 +1,30 @@
-"""Figure 3 — Two definitions of simultaneity (no scipy)"""
 import numpy as np
 import matplotlib.pyplot as plt
-
-BG = '#0d1117'; WHITE = '#e8e8e8'; GREY = '#666677'
-BLUE = '#4a9eff'; GREEN = '#52c77a'; AMBER = '#f0a040'
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))
-fig.patch.set_facecolor(BG)
-
-def setup_spacetime(ax, title):
-    ax.set_facecolor(BG)
-    ax.set_xlim(-0.3, 4.5); ax.set_ylim(-0.1, 5.0)
-    for sp in ax.spines.values(): sp.set_color(GREY)
-    ax.tick_params(colors=GREY, labelsize=8)
-    ax.set_xticks([]); ax.set_yticks([])
-    ax.set_title(title, color=WHITE, fontsize=10.5, pad=6)
-    ax.annotate('', xy=(4.4,0), xytext=(-0.1,0),
-        arrowprops=dict(arrowstyle='->', color=GREY, lw=1.0))
-    ax.annotate('', xy=(0,4.9), xytext=(0,-0.05),
-        arrowprops=dict(arrowstyle='->', color=GREY, lw=1.0))
-    ax.text(4.35, -0.25, 'x', color=GREY, fontsize=9)
-    ax.text(0.08, 4.75, 'ct', color=GREY, fontsize=9)
-
-setup_spacetime(ax1, 'Inertial simultaneity')
-setup_spacetime(ax2, 'Comoving simultaneity')
-
-# Rindler worldlines: x(t) = sqrt(1/a² + t²) - 1/a + x0
-# Top mirror: a=0.9, x0=1.6  (wider radius, sits higher)
-# Bottom mirror: a=1.5, x0=0.6 (smaller radius, lower potential)
-t_vals = np.linspace(0.0, 4.5, 500)
-
-def x_wl(t, a, x0):
-    return np.sqrt(1/a**2 + t**2) - 1/a + x0
-
-a_top, x0_top = 0.9, 1.6
-a_bot, x0_bot = 1.5, 0.6
-
-xt = x_wl(t_vals, a_top, x0_top)
-xb = x_wl(t_vals, a_bot, x0_bot)
-
-for ax in [ax1, ax2]:
-    ax.plot(xt, t_vals, color=GREEN, lw=2.2, label='top mirror (N=1)', zorder=3)
-    ax.plot(xb, t_vals, color=BLUE,  lw=2.2, label='bottom mirror (N<1)', zorder=3)
-    ax.legend(loc='upper left', framealpha=0.25, facecolor='#1a1f28',
-              edgecolor=GREY, labelcolor=WHITE, fontsize=8)
-
-# LEFT: horizontal inertial simultaneity surfaces
-for t_sim in [1.5, 2.5, 3.5]:
-    ax1.axhline(t_sim, color=AMBER, lw=0.9, linestyle='--', alpha=0.7, zorder=2)
-    for a_v, x0_v, color in [(a_top, x0_top, GREEN), (a_bot, x0_bot, BLUE)]:
-        xi = x_wl(t_sim, a_v, x0_v)
-        ax1.plot(xi, t_sim, 'o', color=color, ms=5, zorder=4)
-
-# bracket: show unequal proper time intervals between t=1.5 and t=2.5
-def proper_time_interval(t1, t2, a):
-    # integrate sqrt(1 - v²/c²) dt where v=dx/dt=at/sqrt(1+a²t²)
-    t_int = np.linspace(t1, t2, 200)
-    gamma_inv = 1.0 / np.sqrt(1 + a**2 * t_int**2 / 1.0)  # c=1
-    return np.trapz(gamma_inv, t_int)
-
-dtau_top = proper_time_interval(1.5, 2.5, a_top)
-dtau_bot = proper_time_interval(1.5, 2.5, a_bot)
-# show brackets
-for t1, t2 in [(1.5, 2.5)]:
-    x1_t = x_wl(t1, a_top, x0_top); x2_t = x_wl(t2, a_top, x0_top)
-    x1_b = x_wl(t1, a_bot, x0_bot); x2_b = x_wl(t2, a_bot, x0_bot)
-    ax1.annotate('', xy=(x2_t+0.28, t2), xytext=(x1_t+0.28, t1),
-        arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.2))
-    ax1.text(x2_t+0.5, (t1+t2)/2, f'Δτ = {dtau_top:.2f}', color=GREEN, fontsize=7.5, va='center')
-    ax1.annotate('', xy=(x2_b-0.3, t2), xytext=(x1_b-0.3, t1),
-        arrowprops=dict(arrowstyle='<->', color=BLUE, lw=1.2))
-    ax1.text(x1_b-1.0, (t1+t2)/2, f'Δτ = {dtau_bot:.2f}', color=BLUE, fontsize=7.5, va='center')
-
-ax1.text(2.1, 0.22, '(inertial surfaces cut worldlines unequally)', color=GREY, fontsize=8, ha='center')
-
-# RIGHT: comoving Rindler simultaneity surfaces (radial lines through origin)
-# In Rindler coords, comoving surfaces satisfy t/x = const (lines through origin in (x,t) plane)
-for slope in [0.6, 1.0, 1.7]:
-    # line: t = slope * x, from x=0.1 to x=4.4
-    x_line = np.linspace(0.3, 4.3, 100)
-    y_line = slope * x_line
-    mask = (y_line > 0) & (y_line < 4.9)
-    ax2.plot(x_line[mask], y_line[mask], color=AMBER, lw=0.9, linestyle='--', alpha=0.7, zorder=2)
-    # intersection with worldlines: t = slope * (sqrt(1/a²+t²) - 1/a + x0)
-    # → t = slope*(sqrt(1/a²+t²) - 1/a + x0)
-    # solve by scanning
-    for a_v, x0_v, color in [(a_top, x0_top, GREEN), (a_bot, x0_bot, BLUE)]:
-        t_scan = np.linspace(0.05, 4.4, 2000)
-        f = t_scan - slope * x_wl(t_scan, a_v, x0_v)
-        sign_changes = np.where(np.diff(np.sign(f)))[0]
-        if len(sign_changes) > 0:
-            i = sign_changes[0]
-            t_int = t_scan[i] - f[i]*(t_scan[i+1]-t_scan[i])/(f[i+1]-f[i])
-            x_int = x_wl(t_int, a_v, x0_v)
-            if 0.2 < x_int < 4.3:
-                ax2.plot(x_int, t_int, 'o', color=color, ms=5, zorder=4)
-
-ax2.text(2.1, 0.22, '(comoving surfaces cut worldlines equally)', color=GREY, fontsize=8, ha='center')
-ax2.text(3.8, 1.5, 'equal\nΔτ', color=GREY, fontsize=8, ha='center', style='italic')
-
-plt.tight_layout(pad=1.3)
-plt.savefig('/sessions/lucid-beautiful-allen/mnt/outputs/figure_03.png',
-            dpi=180, bbox_inches='tight', facecolor=BG)
-print("figure_03.png saved")
-plt.close()
+from matplotlib.patches import Rectangle, FancyBboxPatch
+from pathlib import Path
+BG='#0d1117'; WHITE='#e8e8e8'; BLUE='#4a9eff'; GREEN='#52c77a'; AMBER='#f0a040'; GREY='#a4adbb'
+fig,ax=plt.subplots(figsize=(8,6.6),facecolor=BG); ax.set_facecolor(BG); ax.set(xlim=(0,10),ylim=(0,8.5),aspect='equal'); ax.axis('off')
+def line(x,y,c=GREY,lw=2): ax.plot(x,y,color=c,lw=lw,solid_capstyle='round')
+def text(x,y,s,c=WHITE,fs=12,**kw): ax.text(x,y,s,color=c,fontsize=fs,ha=kw.pop('ha','center'),va=kw.pop('va','center'),**kw)
+def arrow(x,y0,y1,c): ax.annotate('',(x,y1),(x,y0),arrowprops=dict(arrowstyle='-|>',lw=2.3,color=c,mutation_scale=17))
+def gauge(x,label,c):
+ ax.add_patch(FancyBboxPatch((x-.65,6.65),1.3,.65,boxstyle='round,pad=.06',facecolor='#1a2030',edgecolor=c,lw=1.8,zorder=4)); text(x,6.98,label,c,15,zorder=5)
+# common accelerating support
+ax.add_patch(Rectangle((2,7.65),6,.22,facecolor='#8993a5')); text(5,8.12,'Common accelerating support',WHITE,13)
+for x in [3.5,7.5]: line([x,x],[7.3,7.65])
+gauge(3.5,r'$F_t$',AMBER); gauge(7.5,r'$\mathcal{T}_t\;=?$',GREEN)
+text(3.5,6.35,'Direct force gauge',AMBER,10); text(7.5,6.35,'Tension gauge',GREEN,10)
+# separate load paths; labels are outside paths
+line([3.5,3.5],[6.65,5.55],AMBER,3)
+line([7.5,7.5],[6.65,1.45],GREEN,3)
+line([6.25,7.5],[1.45,1.45],GREEN,3)
+for y in [5.4,1.3]: ax.add_patch(Rectangle((2.1,y),4.15,.22,facecolor='#c0c8d8',zorder=3))
+text(4.2,5.51,'Top mirror',BG,11,zorder=4); text(4.2,1.41,'Bottom mirror',BG,11,zorder=4)
+for x,d in [(3.5,1),(4.8,-1)]:
+ y=np.linspace(1.55,5.35,300) if d==1 else np.linspace(5.35,1.55,300); xx=x+.12*np.sin(np.linspace(0,12*np.pi,300)); line(xx,y,BLUE,1.8); arrow(x,y[-15],y[-1],BLUE)
+arrow(2.5,5.65,6.25,AMBER); text(2.25,5.98,r'$F_t$',AMBER,13,ha='right')
+arrow(2.5,1.25,.55,AMBER); text(2.25,.85,r'$F_b$',AMBER,13,ha='right')
+text(7.75,3.7,'Suspension\ncord',GREEN,12,ha='left'); text(7.75,1.7,r'$\mathcal{T}_b=F_b$',GREEN,13,ha='left')
+arrow(.85,3.3,4.65,AMBER); text(.85,4.95,r'$a$',AMBER,16)
+text(5,0.12,'Both gauges use the same local clock.',GREY,12)
+fig.savefig(Path(__file__).with_suffix('.png'),dpi=200,bbox_inches='tight',pad_inches=.2,facecolor=BG)
