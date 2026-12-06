@@ -1,7 +1,7 @@
 <!--
 ARTICLE — MEDIUM PUBLISHING METADATA (not article prose)
-Status: DRAFT / editorially reviewed; bibliography requires verification
-Revision: 2026-12-05 — final figure alignment and editorial review
+Status: DRAFT / final copy-edit
+Revision: 2026-12-05 — physics clarification and copy-edit
 
 Medium title: Why Isn't mc² = 4/3 E?
 Medium subtitle: Revisiting Hasenöhrl's century-old puzzle about the inertia of light
@@ -16,12 +16,11 @@ Suggested preview title: Why Isn't mc² = 4/3 E?
 Suggested preview subtitle: What Hasenöhrl's near-miss tells us about the stress-energy tensor
 Publication: Science Spectrum (select at publishing time, if approved)
 Canonical URL:
-Editorial note: References 2–6 retain the supplied bibliographic details; verify against originals before publication. Four figures and feature image reviewed; Figure 1 orientation and Figure 2 force-arrow convention recommended for revision.
 Featured image: cavity_feature.png
 Featured-image caption: Light pushes the mirrors apart, while mechanical tension holds them together. Both contribute to the relativistic inertia of the cavity.
-Featured-image alt text: Blue electromagnetic waves between circular mirrors connected by glowing orange tension rods.
+Featured-image alt text: A 3D rendering of an optical cavity with blue electromagnetic waves confined between two circular mirrors, connected by glowing orange rods illustrating mechanical tension.
 Featured-image source: Illustration by the author, generated using Python and PyVista.
-Suggested excerpt: In 1904, one year before Einstein, Fritz Hasenöhrl calculated the inertia of radiation and got the wrong factor. The puzzle is why the extra factor appears — and what its disappearance reveals about the physics of extended systems under acceleration.
+Suggested excerpt: In 1904–1905, before Einstein published his mass-energy relationship, Fritz Hasenöhrl calculated the inertia of radiation and obtained a puzzling extra factor. The puzzle is why the extra factor appears — and what its disappearance reveals about the physics of extended systems under acceleration.
 -->
 
 # Why Isn't *mc*² = ⁴⁄₃*E*?
@@ -34,11 +33,11 @@ Suggested excerpt: In 1904, one year before Einstein, Fritz Hasenöhrl calculate
 
 ## Before Einstein
 
-In 1905, Einstein published his paper "Does the Inertia of a Body Depend Upon Its Energy-Content?", establishing a relationship between changes in energy and mass, now familiar as *E* = *mc*². According to this principle, a cavity filled with light has more inertia than an empty cavity. But a year earlier, another physicist had already attempted to calculate the inertia of radiation and arrived at a different answer.
+In 1905, Einstein published his paper "Does the Inertia of a Body Depend Upon Its Energy Content?", establishing a relationship between changes in energy and mass, now familiar as *E* = *mc*². According to this principle, a cavity filled with light has more inertia than an empty cavity. But another physicist had already attempted to calculate the inertia of radiation in and arrived at a different answer.
 
-Fritz Hasenöhrl was an Austrian physicist who, in 1904, published a series of papers on the inertia of blackbody radiation in a reflecting cavity [1]. He had studied under Ludwig Boltzmann in Vienna, spent a year with Kamerlingh Onnes in Leiden, and returned to Vienna as one of the most admired physics lecturers of his generation. Schrödinger, attending his lectures as a student, later described him as the strongest intellectual influence of his early career. When Boltzmann died in 1906, Hasenöhrl succeeded him as professor of physics in Vienna.
+Fritz Hasenöhrl was an Austrian physicist who, in the year 1904–1905, published papers on the inertia of blackbody radiation in a reflecting cavity [1, 7, 8]. He had studied under Ludwig Boltzmann in Vienna, spent a year with Kamerlingh Onnes in Leiden, and returned to Vienna as one of the most admired physics lecturers of his generation. Erwin Schrödinger was among his students [1]. When Boltzmann died in 1906, Hasenöhrl succeeded him as professor of physics in Vienna.
 
-His papers on radiation inertia won him the Haitinger Prize of the Austrian Academy of Sciences. They also produced a result that looked almost, but not quite, like the one Einstein would publish a year later. After correcting his initial calculation, Hasenöhrl obtained the following apparent mass for the radiation:
+His papers on radiation inertia won him the Haitinger Prize of the Austrian Academy of Sciences. His initial calculation in 1904 yielded a factor of 8/3. In early 1905, several months before Einstein published his mass-energy relationship, Hasenöhrl corrected it to the following apparent mass for the radiation [7, 8]:
 
 $$
 m = \frac{4}{3}\frac{E}{c^2}
@@ -65,7 +64,7 @@ $$
 F_b = \frac{F_t}{(1-\varepsilon)^2}
 $$
 
-Both gauges are correct. Neither observer is wrong (Figure 2).
+Both gauges measure local radiation forces (Figure 2).
 
 Now, if we take the difference between these readings, in the weak-acceleration limit (ε ≪ 1), using *F*ₜ*h* ≃ *E*, we find:
 
@@ -84,7 +83,7 @@ The factor of 2 is the one-dimensional analogue of Hasenöhrl's 4/3. For isotrop
 > **Why do we find a factor of 2 or 4/3 rather than the factor of one predicted by Einstein for a complete system?**
 
 ![Figure 2](figure_02.png)
-> Caption: **Figure 2.** Two independently actuated mirrors, each equipped with a local force gauge and clock. The bottom mirror experiences a larger radiation force due to the blueshift of the light and the slower rate of its local clock. The actuator arrows indicate the direction of acceleration, not the signed radiation-induced corrections to the actuator forces.
+> Caption: **Figure 2.** Two independently actuated mirrors, each equipped with a local force gauge and clock. The bottom mirror experiences a larger radiation force due to the blueshift of the light and the slower rate of its local clock. The orange arrows represent the outward radiation forces on the mirrors.
 > Alt text: Two horizontal mirrors accelerating upwards, with light bouncing vertically between them. Each mirror has its own force gauge and clock. The bottom force exceeds the top force by a factor of (1 − ε)⁻².
 > Source: Image by author.
 
@@ -112,11 +111,13 @@ $$
 F_b^{(t)}-F_t=\frac{Ea}{c^2}
 $$
 
-Here *E* is the radiation energy integrated over the cavity in its instantaneous rest frame. As we derived in *Light Is Heavy*, this energy satisfies $E=F_t h/(1-\varepsilon)$. This gives the force-to-energy ratio above.
+Here *E* is the radiation energy integrated over the cavity in its instantaneous rest frame. As we derived in the earlier article in this series, *Light Is Heavy*, this energy satisfies *E* = *F*ₜ*h*/(1 − *ε*). The clock-weighted force-to-energy ratio above is exact within our idealised model, unlike the factor of two obtained for weak acceleration.
 
 So why do the two calculations give different answers? In the first calculation, we simply subtracted the two local gauge readings. But each gauge measures momentum transfer per second of its own clock, and those clocks run at different rates. In the second calculation, we evaluated the momentum transfer at both mirrors using the clock of the top observer.
 
-Neither gauge is wrong. The difference lies in how we combine their readings. If we want to determine the net momentum transfer from the perspective of the top observer, using successive instantaneous rest surfaces of the cavity, we must use his clock consistently. When we do that, we recover Einstein's force-to-energy ratio.
+Neither gauge is wrong. The difference lies in how we combine their readings. If we want to determine the net momentum transfer from the perspective of the top observer, using successive instantaneous rest surfaces of the cavity, we must use that clock consistently. When we do that, we recover Einstein's force-to-energy ratio.
+
+We chose the top clock because our common support will be located there. Had we used the bottom clock instead, the net momentum-transfer rate would be larger by a factor 1/(1 − *ε*), but so would the local proper acceleration. The ratio would again be *E*/c².
 
 But this raises an interesting question. What if we could bring both force gauges to the top of the cavity? Would we then measure Einstein's result directly, without having to correct either reading?
 
@@ -139,7 +140,7 @@ Force is momentum transferred per unit of *local* time. If the clocks run at dif
 
 Imagine an idealised, massless, non-stretching cord connecting our bottom mirror to the force gauge at the top. Cut the cord in your mind at any position along its length. Across each of these imaginary interfaces, momentum is being transferred.
 
-Since our idealised cord cannot accumulate momentum, the same amount of momentum must be transferred across every interface during a given infinitesimal interval of the top observer's clock, using the same instantaneous rest surfaces as before.
+On each instantaneous rest surface, our idealised cord has zero momentum density. We also neglect its rest-frame energy density, so changing the comoving frame introduces no energy-density contribution to the longitudinal momentum balance. The impulses across its interfaces therefore balance when referred to the same clock. This does not mean that the cord has zero momentum in every inertial frame, as we will see later.
 
 In particular, the momentum transferred at the top must equal the momentum transferred at the bottom:
 
@@ -161,7 +162,7 @@ $$
 
 Remarkably, even in our idealised massless, non-stretching cord, the tension varies along its length. The momentum flow is constant when referred to a common clock, but the local force is not.
 
-At the bottom, the additional tension balances the radiation force, so $\mathcal{T}_b=F_b$. The net additional force measured by our two gauges at the top is therefore
+At the bottom, the additional tension balances the radiation force, so 𝒯ᵦ = *F*ᵦ. The net additional force measured by our two gauges at the top is therefore
 
 $$
 F_{\mathrm{net}}=(1-\varepsilon)F_b-F_t=\frac{Ea}{c^2}
@@ -183,12 +184,10 @@ This suggests an interesting way of describing a physical system. Rather than di
 
 And that is precisely what the stress-energy tensor does.
 
-We need four quantities for our one-dimensional problem, which we can organise in a table:
+We need four quantities for our one-dimensional problem:
 
-| | Energy | Momentum |
-|---|---|---|
-| Contained per unit volume | Energy density (*u*) | Momentum density (*g*) |
-| Transferred per unit time and area | Energy flux (*S*) | Momentum flux (*p*) |
+- **Contained per unit volume:** energy density (*u*) and momentum density (*g*).
+- **Transferred per unit time and area:** energy flux (*S*) and momentum flux (*p*).
 
 In a local inertial frame, we can arrange these quantities in the time and longitudinal components of the stress-energy tensor:
 
@@ -212,7 +211,7 @@ $$
 T^{\mu\nu}=\begin{pmatrix}u&0\\0&p\end{pmatrix}
 $$
 
-For the radiation, p is positive. For the cords, p is negative.
+For the radiation, *p* is positive. For the cords, *p* is negative.
 
 We have found a common language for describing light and mechanical matter. But the real power of this description becomes apparent when we change our reference frame.
 
@@ -220,7 +219,7 @@ We have found a common language for describing light and mechanical matter. But 
 
 Let us now explore what happens to our stress-energy tensor when we change reference frames.
 
-For a moment, consider the cavity in non-accelerating equilibrium, moving at a constant velocity along its axis. Alice travels alongside the cavity, while Bob observes it moving past him at a velocity v.
+For a moment, consider the cavity in non-accelerating equilibrium, moving at a constant velocity along its axis. Alice travels alongside the cavity, while Bob observes it moving past him at a velocity *v*.
 
 What do Alice and Bob measure?
 
@@ -234,7 +233,7 @@ $$
 
 This description applies to both the radiation and the mechanical structure. The difference is that the radiation pressure is positive, while the mechanical tension is negative.
 
-For Bob, the cavity is moving. He therefore observes an energy flux: the energy contained in the cavity is being transported at velocity v.
+For Bob, the cavity is moving. He therefore observes an energy flux: the energy contained in the cavity is being transported at velocity *v*.
 
 To first order in *v/c*, we might expect this energy flux to be simply
 
@@ -246,13 +245,13 @@ But there is something else happening.
 
 Consider an imaginary section of one of our suspension cords. For Alice, the tension at either end of this section does no work, because the cord is stationary.
 
-For Bob, however, both ends move to the right (Figure 4). The force on the right does positive work at a rate $\mathcal{T}v$, while the force on the left does negative work at the same rate. Energy enters the section at the right and leaves it at the left.
+For Bob, however, both ends move to the right (Figure 4). The force on the right does positive work at a rate 𝒯*v*, while the force on the left does negative work at the same rate. Energy enters the section at the right and leaves it at the left.
 
-The tension itself is now associated with an energy flux, directed opposite to the motion of the cord. With $p=-\mathcal{T}/A$, where *A* is the cord cross-sectional area, this contribution is *pv*.
+The tension itself is now associated with an energy flux, directed opposite to the motion of the cord. With *p* = −𝒯/*A*, where *A* is the cord cross-sectional area, this contribution is *pv*.
 
 The same applies to pressure, but with the opposite sign. In addition to the energy being transported by the moving material, there is energy being transferred through the work done by its internal forces.
 
-To first order in v, the total energy flux is therefore
+To first order in *v*, the total energy flux is therefore
 
 $$
 S\simeq uv+pv=v(u+p)
@@ -272,9 +271,9 @@ $$
 
 Remarkably, the momentum density depends not only on the energy density, but also on the internal pressure or tension.
 
-We can obtain exactly the same result by applying a Lorentz transformation to Alice's stress-energy tensor [3, 5].
+We can obtain the same result to first order by applying a Lorentz transformation to Alice's stress-energy tensor [5].
 
-To first order in β = v/c, Bob's tensor becomes
+To first order in *β* = *v/c*, Bob's tensor becomes
 
 $$
 T_B^{\mu\nu}\simeq
@@ -301,7 +300,7 @@ $$
 \frac{\partial g}{\partial t}=-\frac{a(x)}{c^2}(u+p)
 $$
 
-The minus sign appears because our coordinate *x* points downwards, while the acceleration points upwards. To maintain the rigidity of the cavity, different parts must accelerate at different rates. As we discussed in our previous article, the local acceleration increases towards the bottom of the cavity:
+The minus sign appears because our coordinate *x* points downwards, while the acceleration points upwards. To maintain the rigidity of the cavity, different parts must accelerate at different rates. As we discussed in the earlier article in this series, *Light Is Heavy*, the local acceleration increases towards the bottom of the cavity:
 
 $$
 a(x)=\frac{a}{1-ax/c^2}
@@ -323,7 +322,7 @@ $$
 
 And here we reconnect with our force gauges. Momentum flux multiplied by the cross-sectional area gives the signed force transmitted across an interface. For radiation pressure the gauge reads *pA*; for tension it reads the magnitude of the negative stress multiplied by the cord area.
 
-For our one-dimensional radiation, p = u, so
+For our one-dimensional radiation, *p* = *u*, so
 
 $$
 \frac{dp}{dx}=\frac{2a(x)}{c^2}p
@@ -335,7 +334,7 @@ $$
 \frac{F_b}{F_t}=\frac{1}{(1-\varepsilon)^2}
 $$
 
-This is exactly the result we obtained in our previous article by following individual photons bouncing between the mirrors.
+This is exactly the force ratio we obtained earlier in this article by following individual photons bouncing between the mirrors.
 
 For small accelerations, the difference between the two local force readings is therefore
 
@@ -343,7 +342,7 @@ $$
 F_b-F_t\simeq 2\frac{Ea}{c^2}
 $$
 
-For isotropic three-dimensional radiation, p = u/3, and the same argument gives Hasenöhrl's factor of 4/3.
+For isotropic three-dimensional radiation, *p* = *u*/3, and the same argument gives Hasenöhrl's factor of 4/3.
 
 We now understand where the extra factor comes from. When we accelerate the radiation, its internal momentum flux contributes to the change in its momentum density, and therefore to the difference between the local forces.
 
@@ -353,7 +352,7 @@ But we have not yet accounted for the mechanical structure that confines the lig
 
 The beauty of the stress-energy tensor is that we can apply exactly the same reasoning to our suspension cords.
 
-For our idealised massless cord, the energy density is zero, but the momentum flux is not. Equivalently, for a real cord we consider only the radiation-induced change in stress, neglecting the change in stored energy. The cord is under tension, so its stress is negative.
+For our idealised massless cord, the energy density is zero, but the momentum flux is not. Equivalently, for a real cord we consider only the radiation-induced change in stress, neglecting the change in stored energy. The cord is under tension, so its stress is negative. Remember that the cord had zero momentum density on its instantaneous rest surfaces. In Bob’s inertial frame, however, its changing velocity produces a changing momentum density through the stress term alone. This is precisely why the local tensions need not be equal.
 
 Our momentum conservation equation now becomes
 
@@ -397,7 +396,7 @@ Second, we considered the momentum transferred at both mirrors using the clock a
 
 Third, we considered the cavity as a complete mechanical entity. The radiation pressure is opposed by mechanical tension in the structure that confines the light. The stress-energy tensor tells us that both contribute to the momentum density when the cavity moves, but with opposite signs. When we accelerate the cavity, both contributions must therefore be included in the force balance. The net additional load on the common support is again *Ea*/c².
 
-In a non-accelerating, stationary, isolated cavity, the integrated longitudinal mechanical stress cancels the integrated radiation pressure, an example of von Laue's theorem [2].
+In a non-accelerating, stationary, isolated cavity, the integrated longitudinal mechanical stress cancels the integrated radiation pressure, an example of von Laue's theorem [2]. In other words, the volume integral of the total longitudinal stress vanishes, leaving only the total energy in the first-order momentum of the closed system. A related cancellation occurs in the historical electromagnetic electron 4/3 problem, although Hasenöhrl’s original experiments are not identical to that problem [1].
 
 Perhaps the most remarkable observation is that these approaches, which initially appear quite different, can all be understood through the same physical description: the stress-energy tensor and the conservation of momentum.
 
@@ -415,7 +414,7 @@ $$
 
 The cavity we have been studying is a simple system in flat spacetime. But the right-hand side of Einstein's equation contains not just energy density, but also momentum density, energy flux, pressure and tension.
 
-We have seen how pressure and tension contribute to inertia. What happens when we consider the gravity generated by the cavity itself? Does radiation pressure gravitate? And what about the tension that holds the mirrors together?
+We have seen how pressure and tension contribute to inertia. What happens when we consider the gravity generated by the cavity itself? Does radiation pressure gravitate? And what about the tension that holds the mirrors together? Will their contributions cancel again when we consider the complete system? That is a question for another article.
 
 Thank you for reading. Leave a comment with your thoughts, and do not forget to subscribe.
 
@@ -425,10 +424,14 @@ Thank you for reading. Leave a comment with your thoughts, and do not forget to 
 
 2. M. von Laue, *Das Relativitätsprinzip*, Vieweg, Braunschweig, 1911.
 
-3. Stephen Boughn, *Hasenöhrl and the Equivalence of Mass and Energy*, arXiv:1303.7162, 2013. https://arxiv.org/abs/1303.7162
+3. Stephen Boughn, *Fritz Hasenöhrl and E = mc²*, arXiv:1303.7162, 2013. https://arxiv.org/abs/1303.7162
 
 4. M. B. van der Mark and G. W. 't Hooft, *Light is Heavy*, arXiv:1508.06478, 2015. https://arxiv.org/abs/1508.06478
 
-5. Rodrigo Medina, *The inertia of stress*, American Journal of Physics 74, 2006. https://doi.org/10.1119/1.2338550
+5. Rodrigo Medina, *The inertia of stress*, American Journal of Physics 74, 1031–1034 (2006). https://doi.org/10.1119/1.2338550
 
 6. E. Pérez and F. Ribisi, American Journal of Physics 90, 2022. https://doi.org/10.1119/10.0009156
+
+7. F. Hasenöhrl, *Zur Theorie der Strahlung in bewegten Körpern*, Annalen der Physik 15 (series volume; cumulative volume 320), 344–370 (1904).
+
+8. F. Hasenöhrl, *Zur Theorie der Strahlung in bewegten Körpern, Berichtigung*, Annalen der Physik 16 (series volume; cumulative volume 321), 589–592 (1905).
