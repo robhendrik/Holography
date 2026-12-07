@@ -192,7 +192,7 @@ We need four quantities for our one-dimensional problem:
 In a local inertial frame, we can arrange these quantities in the time and longitudinal components of the stress-energy tensor:
 
 $$
-T^{00}=u,\qquad T^{01}=\frac{S}{c},\qquad T^{10}=cg,\qquad T^{11}=p
+T^{00}=u,\\T^{01}=\frac{S}{c},\\ T^{10}=cg,\\T^{11}=p
 $$
 
 The factors of *c* give all four entries the same units.
@@ -208,7 +208,7 @@ The mechanical tension in our cords also represents a momentum flux, but with th
 In the local rest frame, the stress-energy tensor for either the radiation or the stationary cords therefore takes the simple form:
 
 $$
-T^{00}=u,\qquad T^{01}=T^{10}=0,\qquad T^{11}=p
+T^{00}=u,\\T^{01}=0,\\T^{10}=0,\\T^{11}=p
 $$
 
 For the radiation, *p* is positive. For the cords, *p* is negative.
@@ -284,105 +284,75 @@ What appeared to Alice purely as energy density and momentum flux now also contr
 
 The stress-energy tensor describes how these physical quantities are related when we change reference frames.
 
-## Hasenöhrl's Factor Reappears
+## Hasenöhrl’s Factor Reappears
 
-As the cavity's velocity changes, so does its momentum density. We choose Bob's inertial frame so that the entire cavity is momentarily at rest. Taking the time derivative of our momentum-density expression gives
+Let us now apply our new understanding to the radiation inside the cavity.
 
-$$
-\frac{\partial g}{\partial t}=-\frac{a(x)}{c^2}(u+p)
-$$
+Integrating the momentum density over the volume of the cavity, we obtain the total momentum of the radiation, to first order in v/c:
 
-The minus sign appears because our coordinate *x* points downwards, while the acceleration points upwards. To maintain the rigidity of the cavity, different parts must accelerate at different rates. As we discussed in the earlier article in this series, *Light Is Heavy*, the local acceleration increases towards the bottom of the cavity:
-
-$$
-a(x)=\frac{a}{1-ax/c^2}
+$$  
+P_{\mathrm{rad}}=\frac{v}{c^2}\int(u+p),dV  
 $$
 
-But where does this additional momentum come from?
+For our one-dimensional radiation, p = u. Since the integral of the energy density is simply the radiation energy E, we find
 
-Consider a small volume inside our cavity. The difference between the incoming and outgoing momentum flux changes the momentum stored inside. In Bob's inertial frame, conservation of momentum gives
-
-$$
-\frac{\partial g}{\partial t}=-\frac{\partial p}{\partial x}
+$$  
+P_{\mathrm{rad}}=2\frac{Ev}{c^2}  
 $$
 
-Combining these two equations, we find
+For isotropic radiation in three dimensions, p = u/3, and we obtain
 
-$$
-\frac{dp}{dx}=\frac{a(x)}{c^2}(u+p)
-$$
-
-And here we reconnect with our force gauges. Momentum flux multiplied by the cross-sectional area gives the signed force transmitted across an interface. For radiation pressure the gauge reads *pA*; for tension it reads the magnitude of the negative stress multiplied by the cord area.
-
-For our one-dimensional radiation, *p* = *u*, so
-
-$$
-\frac{dp}{dx}=\frac{2a(x)}{c^2}p
+$$  
+P_{\mathrm{rad}}=\frac{4}{3}\frac{Ev}{c^2}  
 $$
 
-Integrating from the top to the bottom of the cavity gives
+There is Hasenöhrl’s factor again.
 
-$$
-\frac{F_b}{F_t}=\frac{1}{(1-\varepsilon)^2}
-$$
+But now we understand where it comes from. The first contribution comes from the energy contained in the radiation. The second comes from the momentum flux associated with its pressure.
 
-This is exactly the force ratio we obtained earlier in this article by following individual photons bouncing between the mirrors.
+When we accelerate the radiation, both contributions have to change. Hasenöhrl’s extra factor reflects a real contribution of radiation pressure to the inertia of the radiation considered on its own.
 
-For small accelerations, the difference between the two local force readings is therefore
+But radiation pressure cannot exist inside a stationary cavity without something holding the mirrors against that pressure.
 
-$$
-F_b-F_t\simeq 2\frac{Ea}{c^2}
-$$
+Our suspension cord is under tension. And as we have just learned, tension also contributes to momentum density, but with the opposite sign.
 
-For isotropic three-dimensional radiation, *p* = *u*/3, and, to leading order in *ε*, the same argument gives Hasenöhrl's factor of 4/3.
+Consider our one-dimensional cavity in its non-accelerating equilibrium. The radiation exerts a force F on each mirror, and the cord sustains an equal tension. For a cord of cross-sectional area A, its stress is
 
-We now understand where the extra factor comes from. When we accelerate the radiation, its internal momentum flux contributes to the change in its momentum density, and therefore to the difference between the local forces.
-
-But we have not yet accounted for the mechanical structure that confines the light.
-
-## The Missing Force
-
-We can apply exactly the same reasoning to our suspension cords.
-
-For our idealised massless cord, the energy density is zero, but the momentum flux is not. Equivalently, for a real cord we consider only the radiation-induced change in stress, neglecting the change in stored energy. The cord is under tension, so its stress is negative. Remember that the cord had zero momentum density on its instantaneous rest surfaces. In Bob's inertial frame, however, its changing velocity produces a changing momentum density through the stress term alone. This is precisely why the local tensions need not be equal.
-
-Our momentum conservation equation now becomes
-
-$$
-\frac{dp}{dx}=\frac{a(x)}{c^2}p
+$$  
+p_{\mathrm{cord}}=-\frac{F}{A}  
 $$
 
-Integrating over the length of the cord gives
+Integrating this stress over the volume of the cord, whose length is h, gives
 
-$$
-\frac{T_b}{T_t}=\frac{1}{1-\varepsilon}
-$$
-
-Again, a familiar result. Earlier in this article, we obtained precisely this relationship by considering the different rates of the clocks along the cord.
-
-At the bottom, the tension balances the radiation force. The force gauge at the top therefore reads
-
-$$
-T_t=(1-\varepsilon)F_b
+$$  
+\int p_{\mathrm{cord}},dV=-Fh=-E  
 $$
 
-Subtracting the radiation force on the top mirror, we find
+Neglecting the additional energy stored in the cord, as before, its contribution to the momentum is therefore
 
-$$
-F_{\mathrm{net}}=(1-\varepsilon)F_b-F_t
-$$
-
-And, once again, we recover Einstein's result:
-
-$$
-F_{\mathrm{net}}=\frac{Ea}{c^2}
+$$  
+\Delta P_{\mathrm{cord}}=-\frac{Ev}{c^2}  
 $$
 
-## Coming Full Circle
+Adding the two contributions, we find
 
-In our idealised one-dimensional model, subtracting the local radiation forces gives Hasenöhrl's extra factor: a factor of two for the cavity, or 4/3 for isotropic radiation. Following the clocks of a single comoving observer gives Einstein's result, and so does including the stress in the idealised confining cord.
+$$  
+\Delta P_{\mathrm{total}}  
+=2\frac{Ev}{c^2}-\frac{Ev}{c^2}  
+=\frac{Ev}{c^2}  
+$$
 
-In a non-accelerating, stationary, isolated cavity, the integrated longitudinal mechanical stress cancels the integrated radiation pressure, an example of von Laue's theorem [2]. A related cancellation occurs in the historical electromagnetic electron 4/3 problem, although Hasenöhrl's original experiments are not identical to that problem [1].
+And when we accelerate the cavity, in the weak-acceleration limit, the additional force required is
+
+$$  
+F_{\mathrm{net}}=\frac{Ea}{c^2}  
+$$
+
+The same cancellation occurs for isotropic radiation in a closed three-dimensional cavity. The integrated mechanical stress along the direction of motion compensates for the additional contribution from radiation pressure. This is an example of a more general result known as von Laue’s theorem [2].
+
+We have recovered Einstein’s result, but we have also learned something new. Radiation pressure contributes positively to the inertia of the radiation, while the additional mechanical tension contributes negatively to the inertia of the structure.
+
+> **The cavity contains its own correction.**
 
 Hasenöhrl's extra factor is not without physical meaning. It reveals something that Newtonian mechanics does not prepare us for: internal momentum flux contributes to the inertia of a system's individual components.
 
