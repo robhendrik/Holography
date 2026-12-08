@@ -191,9 +191,10 @@ We need four quantities for our one-dimensional problem:
 
 In a local inertial frame, we can arrange these quantities in the time and longitudinal components of the stress-energy tensor:
 
-$$
-T^{00}=u,\\T^{01}=\frac{S}{c},\\ T^{10}=cg,\\T^{11}=p
-$$
+![Stress-energy tensor, general frame](post5_tensor_general.png)
+> Caption: Dummy
+> Alt text: Dummy
+> Source: Dummy
 
 The factors of *c* give all four entries the same units.
 
@@ -207,9 +208,10 @@ The mechanical tension in our cords also represents a momentum flux, but with th
 
 In the local rest frame, the stress-energy tensor for either the radiation or the stationary cords therefore takes the simple form:
 
-$$
-T^{00}=u,\\T^{01}=0,\\T^{10}=0,\\T^{11}=p
-$$
+![Stress-energy tensor at rest](post5_tensor_rest.png)
+> Caption: Dummy
+> Alt text: Dummy
+> Source: Dummy
 
 For the radiation, *p* is positive. For the cords, *p* is negative.
 
@@ -225,9 +227,10 @@ For Alice, the cavity is at rest. She observes an energy density and a momentum 
 
 Her stress-energy tensor takes the familiar form:
 
-$$
-T_A^{00}=u,\qquad T_A^{01}=T_A^{10}=0,\qquad T_A^{11}=p
-$$
+![Stress-energy tensor for Alice](post5_tensor_alice.png)
+> Caption: Dummy
+> Alt text: Dummy
+> Source: Dummy
 
 This description applies to both the radiation and the mechanical structure. The difference is that the radiation pressure is positive, while the mechanical tension is negative.
 
@@ -271,9 +274,10 @@ We can obtain the same result to first order by applying a Lorentz transformatio
 
 To first order in *β* = *v/c*, Bob's tensor becomes
 
-$$
-T_B^{00}\simeq u,\qquad T_B^{01}\simeq T_B^{10}\simeq\beta(u+p),\qquad T_B^{11}\simeq p
-$$
+![Stress-energy tensor for Bob](post5_tensor_bob.png)
+> Caption: Dummy
+> Alt text: Dummy
+> Source: Dummy
 
 What appeared to Alice purely as energy density and momentum flux now also contributes to energy flux and momentum density for Bob.
 
