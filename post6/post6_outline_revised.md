@@ -33,7 +33,7 @@ Build on the earlier posts about the inertia and weight of light. Move from pass
 - Einstein: Gμν = (8πG/c⁴) Tμν.
 - Introduce the stress-energy tensor in a local orthonormal frame: energy density, energy flux/momentum density, normal stresses and shear stresses.
 - Explain pressure as momentum transfer, familiar from photons reflecting off a mirror.
-- For a static weak-field source, the leading active mass density is (ε + pₓ + pᵧ + p_z)/c². For isotropic pressure it becomes (ε + 3p)/c². Sources: Tong, GR notes §4.6.2, Eq. (4.67), gives the (ρ + 3P) combination in the cosmological acceleration equation; Tong §5.1.2 derives only the dust (pressureless) Newtonian limit. The pressure term should therefore be derived or cited from §4.6.2 together with Misner & Putnam, not from §5.1.2.
+- For a static weak-field source, the leading active mass density is (ε + pₓ + pᵧ + p_z)/c². For isotropic pressure it becomes (ε + 3p)/c². Primary source: Tolman, Ehrenfest & Podolsky (1931), eq. (46), m = ∫(ρ₀₀ + 3p₀)e^{ν/2}dV₀ (verified against the page image). Secondary: Tong, GR notes §4.6.2, Eq. (4.67), gives the (ρ + 3P) combination in the cosmological acceleration equation; Tong §5.1.2 derives only the dust (pressureless) Newtonian limit. The pressure term should therefore be derived or cited from §4.6.2 together with Misner & Putnam, not from §5.1.2.
 - This is not a universal local mass density formula for arbitrary dynamical or strongly gravitating spacetimes.
 
 ![Stress-energy tensor](02_tensor.png)
@@ -44,7 +44,7 @@ Build on the earlier posts about the inertia and weight of light. Move from pass
 - Convert their rest energy into trapped radiation; compare equilibrated states at equal total energy.
 - Radiation has p = ε/3, so its integrated contribution to the weak-field active mass is (E + 3pV)/c² = 2E/c², versus approximately E/c² for pressureless matter.
 - Apparent doubling: can an internal conversion increase the gravitational pull on a distant observer without increasing total energy? Tolman (1934, p. 272) states that disordered radiation contributes roughly twice as much to the gravitational field as the same energy in matter; Misner & Putnam quote this and cite p. 235, Eq. (92.3), for the energy–pressure relation. [Original wording of Tolman 1934 unverified.]
-- Historical context: Tolman, Ehrenfest & Podolsky (1931) found that a test particle beside a steady pencil of light is accelerated toward it by twice the Newtonian amount. [Based on the published abstract only; full text not yet checked.]
+- Historical context: Tolman, Ehrenfest & Podolsky (1931), pp. 602–604, found that a test particle beside a steady pencil of light is accelerated toward it by twice the Newtonian amount. This pencil result concerns light's gravitational action on a particle. It is a different statement from the enclosed-box doubling above, and the text must keep them apart. p. 615 states that radiation in a sphere has a greater effect on the field than matter of the same density (3p₀ = ρ₀₀).
 - Clarify that the factor of two refers to the radiation alone, not the complete box.
 
 ![Matter becomes radiation](03_tolman.png)
@@ -63,7 +63,6 @@ Build on the earlier posts about the inertia and weight of light. Move from pass
 ![Active mass accounting](05_balance.png)
 
 - Important distinction: the pressure really does gravitate. Cancellation of the integrated contribution does not imply identical interior curvature. Birkhoff's theorem (Tong §6.1.1): the exterior of any spherically symmetric, asymptotically flat vacuum region is Schwarzschild, with mass parameter fixed by the total mass. At equal total energy, the exteriors of the radiation box and the matter box are therefore identical.
-- Recent dispute: McDonald (2018, unpublished note, not peer-reviewed) argues that the equivalence principle is only a low-velocity approximation and that a distant observer could in principle detect velocity-dependent gravitational effects. His concern is about fast-moving particles and light beams, not a static confined box, so it does not overturn the weak-field resolution. State this disagreement in the text so the resolution is not presented as beyond dispute.
 
 ## 5. Could light do without a container?
 
@@ -89,15 +88,14 @@ Build on the earlier posts about the inertia and weight of light. Move from pass
 - Figure 5 (balance): either add the wall's own energy as a term, or label the combined bar "stress contributions only" so it is not read as the full answer.
 - The figures are outline illustrations, not final publication artwork. Colour is not used to carry meaning.
 
-## Scientific grounding (status as of this revision)
+## Scientific grounding (status as of revision 3)
 
 1. R. C. Tolman, *Relativity, Thermodynamics and Cosmology* (1934), pp. 235 (Eq. 92.3) and 272. Page references confirmed through Misner & Putnam's citations. Original wording [unverified].
-2. C. W. Misner and P. Putnam, "Active Gravitational Mass," *Phys. Rev.* 116, 1045 (1959), https://doi.org/10.1103/PhysRev.116.1045. Full text reviewed: Sections II, III, IV, V. Supports Section 4. The thin-shell calculation is not in this paper. [DOI not independently resolved; citation taken from the PDF and McDonald's reference list.]
-3. R. C. Tolman, P. Ehrenfest and B. Podolsky, "On the Gravitational Field Produced by Light," *Phys. Rev.* 37, 602 (1931). Abstract only [full text unverified; the PDF is not yet available to us].
-4. K. T. McDonald, "Gravitational Interaction between Fast-Moving Particles" (2018). Unpublished note, reviewed from the uploaded PDF. Used only for the disputed-resolution sentence in Section 4.
-5. D. Tong, *General Relativity* lecture notes: §4.5 (matter coupling), §4.6.2 Eq. (4.67) (the (ρ + 3P) combination), §5.1.2 (Newtonian limit, dust), §6.1.1 (Birkhoff's theorem). Reviewed from the uploaded chapters.
-6. J. A. Wheeler, "Geons," *Phys. Rev.* 97, 511 (1955). Cited via Guiot et al. (2020) [original not inspected].
-7. D. R. Brill and J. B. Hartle, *Phys. Rev.* 135, B271 (1964); P. R. Anderson and D. R. Brill, *Phys. Rev. D* 56, 4824 (1997); G. P. Perry and F. I. Cooperstock, *Class. Quant. Grav.* 16, 1889 (1999). Cited via Guiot et al. (2020) [original papers not inspected].
+2. C. W. Misner and P. Putnam, "Active Gravitational Mass," *Phys. Rev.* 116, 1045 (1959), https://doi.org/10.1103/PhysRev.116.1045. Full text reviewed: Sections II, III, IV, V. Supports Section 4. The thin-shell calculation is not in this paper. [DOI not independently resolved; citation taken from the PDF.]
+3. R. C. Tolman, P. Ehrenfest and B. Podolsky, "On the Gravitational Field Produced by Light," *Phys. Rev.* 37, 602 (1931). Full text read from the uploaded scan (OCR) and eq. (46) checked against the page image. Pencil result pp. 602–604; enclosed-radiation statement p. 615.
+4. D. Tong, *General Relativity* lecture notes: §4.5 (matter coupling), §4.6.2 Eq. (4.67) (the (ρ + 3P) combination), §5.1.2 (Newtonian limit, dust), §6.1.1 (Birkhoff's theorem). Reviewed from the uploaded chapters.
+5. J. A. Wheeler, "Geons," *Phys. Rev.* 97, 511 (1955). Cited via Guiot et al. (2020) [original not inspected].
+6. D. R. Brill and J. B. Hartle, *Phys. Rev.* 135, B271 (1964); P. R. Anderson and D. R. Brill, *Phys. Rev. D* 56, 4824 (1997); G. P. Perry and F. I. Cooperstock, *Class. Quant. Grav.* 16, 1889 (1999). Cited via Guiot et al. (2020) [original papers not inspected].
 
 ## Changes from revision 1
 
@@ -109,3 +107,11 @@ Build on the earlier posts about the inertia and weight of light. Move from pass
 - Section 6: holography bridge removed.
 - Birkhoff wording corrected to refer to the total mass parameter.
 - Figure production notes updated.
+
+## Revision 3 changes (Gate A approved, 2026-12-08)
+
+- Section 4: McDonald dispute removed. The article focuses on the box.
+- Grounding: McDonald (2018) removed.
+- Section 2: eq. (46) of the 1931 paper is the primary source for (ε + 3p); Tong §4.6.2 is secondary.
+- Section 3: pencil factor-of-two (pp. 602–604) separated from enclosed-box doubling; p. 615 cited for radiation.
+- Central question as agreed at Gate A: does a confined box of light gravitate like its energy alone suggests, or does radiation pressure double its pull?
