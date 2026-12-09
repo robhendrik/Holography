@@ -17,39 +17,44 @@ Suggested excerpt: Converting matter into trapped radiation seems to double its 
 
 # Light That Warps Spacetime
 ### Pressure gravitates, so what keeps a box of light from doubling its pull?
+<-- improve subtitle closer to central arc --> 
 
-In the previous posts, we discovered that light has inertia and weight. Put a pulse of light with energy *E* into a mirrored box, and the mass of the box increases by *E*/c². A balance on Earth registers the same increase.
+Light has inertia and weight. Enclose light with energy *E* into a box, and the mass of the box increases by *E*/c². We feel it when we accelerate the box, and we see it when we put the box on a scale.
 
-But so far, we have only asked how light responds to forces and gravity. What if we turn the question around? How much gravity does the light itself produce?
+So, we know how light responds to external forces and to gravity. But how much gravity does the light itself produce?
 
-We might expect the answer to follow the same rule. Einstein gives us a reason to doubt it: pressure also gravitates.
+We will see that we cannot answer this question by looking at the radiation in isolation, the box around it plays a crucial role.
 
 ## Three Roles of Mass
 
-Mass does three different jobs. It resists acceleration, which is inertial mass. It responds to gravity, which is passive gravitational mass. And it sources gravity, which is active gravitational mass.
+Mass does three different jobs. It resists acceleration, which is *inertial mass*. It responds to gravity, which is *passive gravitational mass*. And it sources gravity, which is *active gravitational mass*.
 
 In Newtonian gravity, we normally assign the same numerical value to all three masses. Yet they describe different things. Why should the property that makes an object resist acceleration also determine how strongly it attracts another object?
 
 Einstein made the equivalence of inertial and passive gravitational mass a starting point for general relativity. But his theory also changed our understanding of the third role: what produces gravity in the first place?
 
 ![Three roles of mass](01_three_masses.png)
+<-- change the arrows in the image and make them more clear. 'Sourcing' is a strange word -->
 > Caption: **Figure 1.** The three roles of mass: inertia (resisting a force), passive gravitational mass (responding to an external field) and active gravitational mass (sourcing a field). Only the third is the subject of this post.
 > Alt text: Three panels. A square box with a horizontal arrow labelled F, a square in an external field arrow pointing down, and a square surrounded by inward and outward arrows.
 > Source: Image by author.
 
 ## Pressure Also Gravitates
 
-In Newton's theory, we need just one number at each point in space to describe the source of gravity: the mass density. Einstein needs more. Not only how much energy is present, but also how it moves, how momentum is transported, and how neighbouring parts of a material push or pull on one another.
+In Newton's theory, we need just one number at each point in space to describe the source of gravity: the mass density. 
+<-- add formula with rho --> 
+Einstein needs more. Not only how much energy is present, but also how it moves, how momentum is transported, and how neighbouring parts of a material push or pull on one another.
 
 These quantities are collected in a four-by-four matrix called the stress-energy tensor. Einstein's equations relate this tensor to spacetime curvature:
 
 $$
 G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
 $$
-
+<-- needs more time, explain tensor first and then field equation -->
 The tensor has four kinds of entry. The energy density *ε* sits in the time-time slot. Energy flux and momentum density fill the mixed slots. Normal stresses, which are pressures and tensions, sit on the spatial diagonal. Shear stresses fill the off-diagonal spatial slots.
 
 ![Stress-energy tensor](02_tensor.png)
+<-- Make this colored and more friendly to look at, it shoudl be inviting. Shoudl we add a picture for the tensor with one spatial dimension> To be considered. -->
 > Caption: **Figure 2.** The stress-energy tensor in a local frame. The energy density and the three diagonal spatial stresses determine the active mass density in the static, weak-field approximation used here. The other entries also enter Einstein’s equations.
 > Alt text: A four-by-four bracketed matrix with rows and columns labelled 0, x, y and z. Diagonal cells for energy density and normal stresses are shaded grey; off-diagonal cells are patterned by type.
 > Source: Image by author.
@@ -60,15 +65,16 @@ $$
 \frac{\varepsilon+p_x+p_y+p_z}{c^2}
 $$
 
+<-- compare to rho, what would an equivalent rho be -->
 For isotropic pressure this becomes (*ε* + 3*p*)/c². The factor three counts the three spatial directions in which the pressure acts.
 
-Already in 1931, Tolman, Ehrenfest and Podolsky examined the gravitational field produced by light [1]. For ordinary matter under everyday conditions, the pressure contribution is negligible. For radiation, it is as large as the contribution from energy itself.
+Tolman, Ehrenfest and Podolsky examined the gravitational field produced by light [1] in 1931. For ordinary matter under everyday conditions, the pressure contribution is negligible. For radiation, it is as large as the contribution from energy itself.
 
 This is a weak-field, static result. It is not a general local mass density for arbitrary dynamical or strongly gravitating spacetimes.
 
 ## Turn Matter into Light
-
-Take a closed, reflecting box containing matter and antimatter at nearly zero pressure. Imagine converting their rest energy entirely into trapped electromagnetic radiation. Compare two equilibrium states of the isolated box, before and after the conversion. The total energy of the contents and the walls is conserved, to the accuracy of our weak-gravity approximation.
+<-- more time on paradox -->
+Let's do a thought experiment to clarify how the pressure component as source of gravity plays a a role. We start with a closed, reflecting box containing matter and antimatter at nearly zero pressure. The resulting gravity from the content of the box relates to the energy alone. Now, convert matter and antimatter entirely into trapped electromagnetic radiation. The energy of that radiation will be the energy of the original matter (the total energy is conserved). The radiation does create a pressure on the walls of the box. Does this mean that the gravitational pull from the content of the box has increased?
 
 Let *E* denote the energy of the contents in either state. To isolate the apparent paradox, first compare the contributions of matter and radiation at equal contents energy. We will account for the energy of the walls separately.
 
@@ -80,7 +86,7 @@ $$
 
 where *V* is the box volume. Apparently, the same energy, held as light, contributes twice as much to gravity as the same energy held as matter.
 
-Tolman's statement of this result is that disordered radiation in a fluid sphere contributes roughly twice as much to the gravitational field as the same energy in matter [2]. Misner and Putnam quote it as the starting point of their analysis [3].
+This argument led Richard Chace Tolman (1881–1948) to state that disordered radiation in a fluid sphere contributes roughly twice as much to the gravitational field as the same energy in matter [2]. Charles W. Misner and Peter Putnam quote it as the starting point of their analysis [3].
 
 Now the question is sharp. Can an internal conversion increase the gravitational pull on a distant observer without adding any energy to the system? The factor of two belongs to the radiation alone. The box as a whole still has to be accounted for.
 
