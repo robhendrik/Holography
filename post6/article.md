@@ -11,14 +11,14 @@ Suggested preview title: Light That Warps Spacetime
 Suggested preview subtitle: Why the container matters for the gravity of light
 Publication: Science Spectrum (select at publishing time, if approved)
 Canonical URL:
-Featured image: 06_cavity_stress.png (candidate)
+Featured image: feature.png
 Suggested excerpt: Converting matter into trapped radiation seems to double its gravitational pull. The walls that hold the radiation in place account for the difference.
 -->
 
 # Light That Warps Spacetime
 ### Light curves spacetime, but so do the stresses that keep it confined.
  
-![Feature](cavity_feature_metallic.png)
+![Feature image](feature.png)
 > Caption: **Radiation pressure pushes outward on the spherical cavity, while tension acts along its metallic surface. Both contribute to gravity, but with opposite signs.**
 > Alt text: A reflective metallic sphere against a dark background. Cyan arrows point radially outward, representing radiation pressure. Amber double-headed arrows follow the curved surface in two perpendicular directions, representing tangential wall tension.
 > Source: Image by author, created using Python and PyVista.
@@ -38,7 +38,7 @@ In Newtonian gravity, we normally assign the same numerical value to all three m
 
 Einstein made the equivalence of inertial and passive gravitational mass a starting point for general relativity. But his theory also changed our understanding of the third role: what produces gravity in the first place?
 
-![Three roles of mass](01_three_masses.png)
+![Three roles of mass](figure_01.png)
 > Caption: **Figure 1.** The three roles of mass: inertia (resisting a force), passive gravitational mass (responding to an external field) and active gravitational mass (producing a gravitational field). Only the third is the subject of this post.
 > Alt text: Three panels. A square box with a horizontal arrow labelled F, a square in an external field arrow pointing down, and a square surrounded by inward and outward arrows.
 > Source: Image by author.
@@ -59,15 +59,15 @@ Even when there is no net flow of energy, as in a box of light in equilibrium, m
 
 Einstein collects this information in the stress-energy tensor. To see how it is organised, imagine first keeping just one spatial direction, *x*, and time. There are four entries: energy density, energy flux, momentum density and the flux of x-momentum in the x-direction (a normal stress). In units with time coordinate *ct*, the energy flux divided by *c* and momentum density multiplied by *c* have the same units as energy density.
 
-![Stress-energy tensor in one spatial dimension](02a_tensor_1d.png)
-> Caption: **Figure 2a.** A one-direction view of the stress-energy tensor. Oppositely moving photons can have zero net energy flux and momentum density while still producing a positive normal stress.
+![Stress-energy tensor in one spatial dimension](figure_02.png)
+> Caption: **Figure 2.** A one-direction view of the stress-energy tensor. Oppositely moving photons can have zero net energy flux and momentum density while still producing a positive normal stress.
 > Alt text: A two-by-two matrix with energy density, energy flux divided by c, momentum density multiplied by c, and normal stress.
 > Source: Image by author.
 
 In three spatial dimensions the tensor has four rows and four columns. The energy density *ε* sits in the time-time slot. Energy flux and momentum density fill the mixed slots. Normal stresses (pressures or tensions) sit on the spatial diagonal. Shear stresses describe momentum transported across a surface in a direction parallel to that surface.
 
-![Stress-energy tensor](02_tensor.png)
-> Caption: **Figure 2b.** Components of the stress-energy tensor in a local orthonormal frame. Heavy borders identify the four diagonal entries relevant to the static weak-field gravitational potential. The other entries also enter Einstein's equations.
+![Stress-energy tensor](figure_03.png)
+> Caption: **Figure 3.** Components of the stress-energy tensor in a local orthonormal frame. Heavy borders identify the four diagonal entries relevant to the static weak-field gravitational potential. The other entries also enter Einstein's equations.
 > Alt text: A labelled four-by-four matrix with energy density, energy flux, momentum density, normal stresses and shear stresses, distinguished by labels, colour and borders.
 > Source: Image by author.
 
@@ -82,13 +82,19 @@ The left-hand side describes spacetime curvature; the right-hand side describes 
 Taking the trace of Einstein's equation and rearranging gives
 
 $$
-R_{\mu\nu}=\frac{8\pi G}{c^4}\left(T_{\mu\nu}-\frac12g_{\mu\nu}T\right)
+R_{\mu\nu}=\frac{8\pi G}{c^4}\left(T_{\mu\nu}-\frac{1}{2}g_{\mu\nu}T\right)
 $$
 
-Here *T* is the spacetime trace of the stress-energy tensor. With metric signature (−,+,+,+), it is −*ε* + *p*ₓ + *p*ᵧ + *p*𝓏 in a local orthonormal frame. In the static, weak-field limit, the time-time curvature component is approximately ∇²Φ/c². Substitution gives
+Here *T* is the spacetime trace of the stress-energy tensor. With metric signature (−,+,+,+), in a local orthonormal frame it reads
 
 $$
-\nabla^2\Phi=4\pi G\underbrace{\frac{\varepsilon+p_x+p_y+p_z}{c^2}}_{\rho_{\mathrm{eff}}}
+-\varepsilon+p_x+p_y+p_z
+$$
+
+with the normal stresses in the three spatial directions. In the static, weak-field limit, the time-time curvature component is approximately ∇²Φ/c². Substitution gives
+
+$$
+\nabla^2\Phi=4\pi G\,\frac{\varepsilon+p_x+p_y+p_z}{c^2}
 $$
 
 Compare this directly with Newton's equation. The equivalent mass density *ρ*ₑff now includes not only energy density divided by *c*², but also the three normal stresses. For isotropic pressure it becomes (*ε* + 3*p*)/c². The factor three counts the three spatial directions.
@@ -119,9 +125,9 @@ This argument led Richard Chace Tolman (1881–1948) to state that disordered ra
 
 Our observer has not supplied any energy, yet our calculation seems to predict a stronger gravitational attraction. Before accepting that conclusion, look at what we left out: the box itself.
 
-![Matter becomes radiation](03_tolman.png)
+![Matter becomes radiation](figure_04.png)
 
-> Caption: **Figure 3.** Comparing matter and radiation at equal contents energy, excluding the container. The radiation contributes twice the active mass of the same energy as matter, so the box as a whole seems to gain gravitational pull.
+> Caption: **Figure 4.** Comparing matter and radiation at equal contents energy, excluding the container. The radiation contributes twice the active mass of the same energy as matter, so the box as a whole seems to gain gravitational pull.
 > Alt text: A circle of particles on the left, an arrow labelled Conversion, and a circle of wavy lines on the right. Labels below read Matter: E/c² and Radiation: 2E/c².
 > Source: Image by author.
 
@@ -143,9 +149,9 @@ $$
 
 This is the familiar mechanical equilibrium condition for a thin spherical shell. So far, we have not needed general relativity at all.
 
-![Pressure and wall tension](04_shell.png)
+![Pressure and wall tension](figure_05.png)
 
-> Caption: **Figure 4a.** Radiation pressure pushes the thin shell outward. The tangential tension in the wall balances the pressure. For a hemisphere, the pressure over the flat cross-section equals the tension along the rim.
+> Caption: **Figure 5.** Radiation pressure pushes the thin shell outward. The tangential tension in the wall balances the pressure. For a hemisphere, the pressure over the flat cross-section equals the tension along the rim.
 > Alt text: A hemisphere with upward pressure resultant and downward rim forces; the equation gives tau equals pR over 2.
 > Source: Image by author.
 
@@ -153,15 +159,15 @@ We have used nothing more than ordinary mechanics to calculate the tension. Eins
 
 Return to the spatial part of the stress-energy tensor. Pressure is a positive normal stress; tension is a negative normal stress in our convention. Consider a small element of the spherical wall. Locally it has two independent tangential directions and one radial direction. The wall is stretched in both tangential directions.
 
-![Two tangential stresses in a spherical cavity](06_cavity_stress.png)
-> Caption: **Figure 4b.** Outward radiation pressure and two independent tangential tensions on a local wall element. Double-headed arrows represent tension along the surface, not a net force on the element.
+![Two tangential stresses in a spherical cavity](figure_06.png)
+> Caption: **Figure 6.** Outward radiation pressure and two independent tangential tensions on a local wall element. Double-headed arrows represent tension along the surface, not a net force on the element.
 > Alt text: Three-dimensional spherical cavity with outward pressure arrows and an enlarged surface patch carrying two perpendicular double-headed tension arrows.
 > Source: Image by author.
 
 For a thin wall of thickness *h*, the tangential normal stresses are each −*τ*/*h*. The radial stress is negligible in the thin-shell limit. In local radial and tangential coordinates the spatial stress tensor is therefore approximately
 
 $$
-T^{\hat i\hat j}_{\rm wall}=\begin{pmatrix}0&0&0\\0&-\tau/h&0\\0&0&-\tau/h\end{pmatrix}.
+T^{\hat r\hat r}_{\rm wall}=0,\qquad T^{\hat\theta\hat\theta}_{\rm wall}=T^{\hat\phi\hat\phi}_{\rm wall}=-\frac{\tau}{h}.
 $$
 
 The spatial trace is −2*τ*/*h*. Integrating over the wall volume *Ah*, with *A* = 4π*R*², gives
@@ -182,8 +188,8 @@ $$
 
 The extra factor has gone. The complete box gravitates according to its total energy, *E* + *E*₍w₎. Even if some of the original matter energy ends up as elastic energy in the walls rather than radiation, the total remains unchanged for an isolated system, to this order.
 
-![Active mass accounting](05_balance.png)
-> Caption: **Figure 5.** The active mass accounting for converting matter into radiation. The radiation adds twice the energy-equivalent mass. The wall's stress subtracts the same energy, so the net contribution shown is E/c². The wall’s own energy is not included in these bars.
+![Active mass accounting](figure_07.png)
+> Caption: **Figure 7.** The active mass accounting for converting matter into radiation. The radiation adds twice the energy-equivalent mass. The wall's stress subtracts the same energy, so the net contribution shown is E/c². The wall’s own energy is not included in these bars.
 > Alt text: Three bars. The first bar, hatched, rises to plus two E over c squared. The second bar, dotted and below the axis, falls to minus E over c squared. The third bar, solid, rises to plus one E over c squared.
 > Source: Image by author.
 
