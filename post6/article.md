@@ -19,8 +19,8 @@ Suggested excerpt: Converting matter into trapped radiation seems to double its 
 ### Light curves spacetime, but so do the stresses that keep it confined.
  
 ![Feature image](feature.png)
-> Caption: **Radiation pressure pushes outward on the spherical cavity, while tension acts along its metallic surface. Both contribute to gravity, but with opposite signs.**
-> Alt text: A reflective metallic sphere against a dark background. Cyan arrows point radially outward, representing radiation pressure. Amber double-headed arrows follow the curved surface in two perpendicular directions, representing tangential wall tension.
+> Caption: **Radiation pressure pushes outward on the spherical cavity, while tension acts along its surface. Both contribute to gravity, but with opposite signs.**
+> Alt text: A translucent, glass-like sphere against a dark background. Cyan arrows point radially outward, representing radiation pressure. Amber double-headed arrows follow the curved surface in two perpendicular directions, representing tangential wall tension.
 > Source: Image by author, created using Python and PyVista.
 
 
@@ -45,63 +45,53 @@ Einstein made the equivalence of inertial and passive gravitational mass a start
 
 ## Pressure Also Gravitates
 
-In Newton's theory, we need just one number at each point in space to describe the source of gravity: the mass density *ρ*. Newton's gravitational potential *Φ* obeys the Poisson equation:
+In Newton's theory, gravity needs one number at each point: the mass density *ρ*. The gravitational potential *Φ* obeys the Poisson equation
 
 $$
 \nabla^2\Phi=4\pi G\rho
 $$
 
-The gravitational acceleration is the negative gradient of this potential. Einstein needs more. Not only how much energy is present, but also how it moves and how momentum is transported.
+where *ρ* is the only source. The acceleration is the negative gradient of this potential.
 
-Imagine a small region of our box. Photons carry energy through its boundaries, but they also carry momentum. When a photon reflects from a mirror, its momentum changes and the mirror receives the opposite momentum change. Many such reflections produce radiation pressure. Pressure is therefore a measure of momentum transfer per unit area per unit time.
+Einstein's theory asks more of the source. Energy density alone is not enough, because the field equations couple curvature to the full stress-energy tensor:
 
-Even when there is no net flow of energy, as in a box of light in equilibrium, momentum is still transported in both directions. The pressure does not disappear.
+$$
+G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
+$$
 
-Einstein collects this information in the stress-energy tensor. To see how it is organised, imagine first keeping just one spatial direction, *x*, and time. There are four entries: energy density, energy flux, momentum density and the flux of x-momentum in the x-direction (a normal stress). In units with time coordinate *ct*, the energy flux divided by *c* and momentum density multiplied by *c* have the same units as energy density.
+Energy flux, momentum density and stresses all enter *T*_μν. Pressure is one of them. A pressure is a momentum transfer per unit area per unit time: a photon reflecting from a wall transfers momentum to it, and many such reflections add up to radiation pressure. Pressure does not vanish when the net energy flow is zero, because momentum still crosses any surface in both directions.
 
 ![Stress-energy tensor in one spatial dimension](figure_02.png)
 > Caption: **Figure 2.** A one-direction view of the stress-energy tensor. Oppositely moving photons can have zero net energy flux and momentum density while still producing a positive normal stress.
 > Alt text: A two-by-two matrix with energy density, energy flux divided by c, momentum density multiplied by c, and normal stress.
 > Source: Image by author.
 
-In three spatial dimensions the tensor has four rows and four columns. The energy density *ε* sits in the time-time slot. Energy flux and momentum density fill the mixed slots. Normal stresses (pressures or tensions) sit on the spatial diagonal. Shear stresses describe momentum transported across a surface in a direction parallel to that surface.
+The stress-energy tensor has four rows and four columns. The energy density *ε* sits in the time-time slot. Energy flux and momentum density fill the mixed slots. Normal stresses (pressures or tensions) sit on the spatial diagonal. Shear stresses describe momentum transported across a surface in a direction parallel to that surface.
 
 ![Stress-energy tensor](figure_03.png)
 > Caption: **Figure 3.** Components of the stress-energy tensor in a local orthonormal frame. Heavy borders identify the four diagonal entries relevant to the static weak-field gravitational potential. The other entries also enter Einstein's equations.
 > Alt text: A labelled four-by-four matrix with energy density, energy flux, momentum density, normal stresses and shear stresses, distinguished by labels, colour and borders.
 > Source: Image by author.
 
-Now we can look at Einstein's field equations:
-
-$$
-G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
-$$
-
-The left-hand side describes spacetime curvature; the right-hand side describes energy, momentum and stresses. How do we recover Newton's equation from this?
-
-Taking the trace of Einstein's equation and rearranging gives
+To get Newton's equation back, take the trace of the field equation. Contracting with the metric gives *R* = −8π*G*/*c*⁴ *T*, and substituting this back gives the trace-reversed form
 
 $$
 R_{\mu\nu}=\frac{8\pi G}{c^4}\left(T_{\mu\nu}-\frac{1}{2}g_{\mu\nu}T\right)
 $$
 
-Here *T* is the spacetime trace of the stress-energy tensor. With metric signature (−,+,+,+), in a local orthonormal frame it reads
+With signature (−,+,+,+) and a local orthonormal frame, the trace is *T* = −*ε* + *p*ₓ + *p*ᵧ + *p*_z. Take the time-time component. There *T*₀₀ = *ε* and *g*₀₀ = −1, so
 
 $$
--\varepsilon+p_x+p_y+p_z
+T_{00}-\frac{1}{2}g_{00}T=\varepsilon+\frac{1}{2}(-\varepsilon+p_x+p_y+p_z)=\frac{1}{2}(\varepsilon+p_x+p_y+p_z)
 $$
 
-with the normal stresses in the three spatial directions. In the static, weak-field limit, the time-time curvature component is approximately ∇²Φ/c². Substitution gives
+The energy term and the trace term combine into a sum in which the pressures enter with the same sign as the energy. For a static, weak gravitational field, the time-time curvature is *R*₀₀ ≈ ∇²Φ/*c*². Equating the two sides gives
 
 $$
 \nabla^2\Phi=4\pi G\,\frac{\varepsilon+p_x+p_y+p_z}{c^2}
 $$
 
-Compare this directly with Newton's equation. The equivalent mass density *ρ*ₑff now includes not only energy density divided by *c*², but also the three normal stresses. For isotropic pressure it becomes (*ε* + 3*p*)/c². The factor three counts the three spatial directions.
-
-Tolman, Ehrenfest and Podolsky examined the gravitational field produced by light [1] in 1931. For ordinary matter under everyday conditions, the pressure contribution is negligible. For radiation, it is as large as the contribution from energy itself.
-
-For the rest of our calculation we assume weak gravity, negligible gravitational self-interaction and stationary equilibrium before and after the conversion. The effective density above is not a general local mass density in arbitrary spacetimes.
+Compare this with Newton's equation. The source density is now (*ε* + *p*ₓ + *p*ᵧ + *p*_z)/*c*², and for isotropic pressure (*ε* + 3*p*)/*c*². The factor three counts the three spatial directions. For ordinary matter the pressure term is negligible. For radiation it is as large as the energy term. This is a weak-field, static result, not a general local mass density for arbitrary spacetimes.
 
 ## Turn Matter into Light
 
@@ -207,23 +197,15 @@ This does not require the stresses to cancel at every point. Nor does it imply t
 
 Pressure gravitates. The cancellation of the integrated contribution does not mean the interior is unaffected. The stresses inside the box still curve spacetime; what the integral shows is that the leading, monopole gravitational field measured by a distant observer is set by the total energy of the complete system.
 
-Birkhoff’s theorem takes us beyond the weak-field approximation: every spherically symmetric vacuum solution of Einstein’s equations (with zero cosmological constant) is locally a Schwarzschild solution [4]. In particular, a spherical vacuum exterior is static wherever its Schwarzschild time direction is timelike, even if the matter inside moves radially. If two spherical boxes have the same total gravitational mass, their vacuum exterior geometries are identical, even if their interiors differ. In strong gravity, that mass corresponds to the total energy measured at infinity, including gravitational binding effects, rather than a simple sum of local energies.
+Birkhoff's theorem does not say that the interior of a spherical object can be ignored, that the interior must be static, or that the result holds only in weak fields. It says something narrower and more general. Any spherically symmetric, asymptotically flat solution of Einstein's vacuum equations (with zero cosmological constant) is locally Schwarzschild [4]. The exterior therefore depends on a single parameter, the mass, however the matter inside is arranged or moving. In strong gravity that parameter is the total energy seen from infinity, including gravitational binding, not the sum of local energies.
 
 > **The total energy determines the gravitational mass of the complete system. But to understand how that result emerges from Einstein's equations, we must account for both the radiation and the stresses that confine it.**
 
-## What If We Remove the Box?
+## Could Light Do Without a Box?
 
-From our thought experiment we can conclude that the container holding the radiation has to be included in the description of the system. We need to account for the tension created by the radiation pressure to get to the right value of the active mass. 
+Our calculation needed the container. The question now is whether light could be confined without one.
 
-But could we also imagine a way to confine light without a material container?
-
-Imagine a small amount of radiation distributed over circular photon orbits around a non-rotating black hole. These circular orbits are unstable, but imagine the idealised configuration for a moment. No mirrors, no material walls, no mechanical tension. Spacetime itself guides the light.
-
-The radiation still carries energy. It still transports momentum and has stresses. But there is no material container to compensate for their gravitational contribution.
-
-Where has the missing half of the story gone?
-
-That is a question for another post.
+Ordinary Maxwell theory in flat spacetime does not give a stationary, localised, finite-energy configuration of light alone. Drawing photon paths that close on themselves does not supply the force that keeps them closed. Gravity is the only other ingredient, and its self-interaction can, in principle, hold field energy together. Wheeler named such objects geons in 1955 [5]. Whether any of them is stable is still disputed, so we do not yet know whether light can confine itself.
 
 ## References
 
@@ -231,3 +213,4 @@ That is a question for another post.
 2. R. C. Tolman, *Relativity, Thermodynamics and Cosmology* (Clarendon Press, 1934), p. 272. [Original passage cited by Misner and Putnam; checked against their 1959 paper, not Tolman’s book.]
 3. C. W. Misner and P. Putnam, "Active Gravitational Mass," *Physical Review* 116, 1045 (1959). https://doi.org/10.1103/PhysRev.116.1045
 4. D. Tong, *General Relativity* lecture notes, §6.1.1. https://www.damtp.cam.ac.uk/user/tong/gr.html
+5. J. A. Wheeler, "Geons," *Physical Review* 97, 511 (1955). https://doi.org/10.1103/PhysRev.97.511
