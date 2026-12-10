@@ -18,6 +18,11 @@ Suggested excerpt: Converting matter into trapped radiation seems to double its 
 # Light That Warps Spacetime
 ### Light curves spacetime, but so do the stresses that keep it confined.
  
+![Feature](cavity_feature_metallic.png)
+> Caption: **Radiation pressure pushes outward on the spherical cavity, while tension acts along its metallic surface. Both contribute to gravity, but with opposite signs.**
+> Alt text: A reflective metallic sphere against a dark background. Cyan arrows point radially outward, representing radiation pressure. Amber double-headed arrows follow the curved surface in two perpendicular directions, representing tangential wall tension.
+> Source: Image by author, created using Python and PyVista.
+
 
 Light has inertia and weight. Trap light with energy *E* inside a box, and the mass of the box increases by *E*/c². We feel it when we accelerate the box, and we see it when we put the box on a scale.
 
@@ -34,7 +39,6 @@ In Newtonian gravity, we normally assign the same numerical value to all three m
 Einstein made the equivalence of inertial and passive gravitational mass a starting point for general relativity. But his theory also changed our understanding of the third role: what produces gravity in the first place?
 
 ![Three roles of mass](01_three_masses.png)
-
 > Caption: **Figure 1.** The three roles of mass: inertia (resisting a force), passive gravitational mass (responding to an external field) and active gravitational mass (producing a gravitational field). Only the third is the subject of this post.
 > Alt text: Three panels. A square box with a horizontal arrow labelled F, a square in an external field arrow pointing down, and a square surrounded by inward and outward arrows.
 > Source: Image by author.
