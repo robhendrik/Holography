@@ -1,4 +1,4 @@
-<!--
+The Einstein tensor, Gμν, describes aspects of the local curvature of spacetime, while the stress-energy tensor, Tμν, describes the local distribution and transport of energy and momentum.The Einstein tensor, Gμν, describes aspects of the local curvature of spacetime, while the stress-energy tensor, Tμν, describes the local distribution and transport of energy and momentum.The Einstein tensor, Gμν, describes aspects of the local curvature of spacetime, while the stress-energy tensor, Tμν, describes the local distribution and transport of energy and momentum.<!--
 ARTICLE — MEDIUM PUBLISHING METADATA (not article prose)
 Status: DRAFT (working draft, not reviewed, not approved)
 Revision: 2026-12-09 — fourth draft — author comments incorporated; pending author approval
@@ -39,7 +39,7 @@ In Newtonian gravity, we normally assign the same numerical value to all three m
 Einstein made the equivalence of inertial and passive gravitational mass a starting point for general relativity. But his theory also changed our understanding of the third role: what produces gravity in the first place?
 
 ![Three roles of mass](figure_01.png)
-> Caption: **Figure 1.** The three roles of mass: inertia (resisting a force), passive gravitational mass (responding to an external field) and active gravitational mass (producing a gravitational field). Only the third is the subject of this post.
+> Caption: **Figure 1.** The three roles of mass: inertia (resisting a force), passive gravitational mass (responding to an external field) and active gravitational mass (producing a gravitational field). 
 > Alt text: Three panels. A square box with a horizontal arrow labelled F, a square in an external field arrow pointing down, and a square surrounded by inward and outward arrows.
 > Source: Image by author.
 
@@ -58,41 +58,51 @@ Einstein's theory asks more of the source. Energy density alone is not enough, b
 $$
 G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
 $$
+The Einstein tensor, Gμν, describes aspects of the local curvature of spacetime, while the stress-energy tensor, Tμν, describes the local distribution and transport of energy and momentum.
 
-Energy flux, momentum density and stresses all enter *T*_μν. Pressure is one of them. A pressure is a momentum transfer per unit area per unit time: a photon reflecting from a wall transfers momentum to it, and many such reflections add up to radiation pressure. Pressure does not vanish when the net energy flow is zero, because momentum still crosses any surface in both directions.
+Energy flux, momentum density, pressure and stresses all enter stress-energy tensor. Pressure is a flux of momentum. Picture an imaginary plane inside the box, perpendicular to the x-axis. The stress component Tˣˣ measures how much x-momentum crosses this plane per unit area per unit time. A photon moving to the right carries positive x-momentum to the right. A photon moving to the left carries negative x-momentum to the left. For the momentum balance, these two have the same effect: the region on the right gains x-momentum in both cases. So the two contributions add.
+
+Energy behaves differently. The right-moving photon carries energy to the right, and the left-moving photon carries energy to the left. With equal numbers moving each way, the energy flows cancel. That is why a photon gas moving equally in all directions has no net energy flux and no momentum density, but it still has a positive pressure.
+
+At a wall, this momentum flux becomes a force. Each reflected photon reverses its momentum and gives the wall twice the momentum it carried. Adding these transfers per unit area per unit time gives the radiation pressure.
 
 ![Stress-energy tensor in one spatial dimension](figure_02.png)
-> Caption: **Figure 2.** A one-direction view of the stress-energy tensor. Oppositely moving photons can have zero net energy flux and momentum density while still producing a positive normal stress.
+> Caption: **Figure 2.** A view of the stress-energy tensor with only one spatial dimension. Oppositely moving photons can have zero net energy flux and momentum density while still producing a positive normal stress.
 > Alt text: A two-by-two matrix with energy density, energy flux divided by c, momentum density multiplied by c, and normal stress.
 > Source: Image by author.
 
-The stress-energy tensor has four rows and four columns. The energy density *ε* sits in the time-time slot. Energy flux and momentum density fill the mixed slots. Normal stresses (pressures or tensions) sit on the spatial diagonal. Shear stresses describe momentum transported across a surface in a direction parallel to that surface.
+With three spatial dimensions the stress-energy tensor has four rows and four columns. The energy density *ε* sits in the time-time slot. Energy flux and momentum density fill the mixed slots. Normal stresses (pressures or tensions) sit on the spatial diagonal. Shear stresses describe momentum transported across a surface in a direction parallel to that surface.
 
 ![Stress-energy tensor](figure_03.png)
 > Caption: **Figure 3.** Components of the stress-energy tensor in a local orthonormal frame. Heavy borders identify the four diagonal entries relevant to the static weak-field gravitational potential. The other entries also enter Einstein's equations.
 > Alt text: A labelled four-by-four matrix with energy density, energy flux, momentum density, normal stresses and shear stresses, distinguished by labels, colour and borders.
 > Source: Image by author.
 
-To get Newton's equation back, take the trace of the field equation. Contracting with the metric gives *R* = −8π*G*/*c*⁴ *T*, and substituting this back gives the trace-reversed form
+In the static, weak-field limit, Newton's gravitational potential Φ is directly related to the time-time component of the Ricci curvature tensor:
 
 $$
-R_{\mu\nu}=\frac{8\pi G}{c^4}\left(T_{\mu\nu}-\frac{1}{2}g_{\mu\nu}T\right)
+R_{00}\approx\frac{\nabla^2\Phi}{c^2}
 $$
 
-With signature (−,+,+,+) and a local orthonormal frame, the trace is *T* = −*ε* + *p*ₓ + *p*ᵧ + *p*_z. Take the time-time component. There *T*₀₀ = *ε* and *g*₀₀ = −1, so
+We might therefore expect that we only need the time-time component of the stress-energy tensor, the energy density.
+
+But there is a subtlety. Einstein's equations contain the Einstein tensor, not the Ricci tensor. The difference between the two involves the Ricci scalar, which combines curvature contributions from both time and space.
+
+When we rewrite Einstein's equations to isolate R₀₀, something interesting happens: the spatial components of the stress-energy tensor enter the equation for the gravitational potential.
+
+We recover Newton's familiar equation,
 
 $$
-T_{00}-\frac{1}{2}g_{00}T=\varepsilon+\frac{1}{2}(-\varepsilon+p_x+p_y+p_z)=\frac{1}{2}(\varepsilon+p_x+p_y+p_z)
+\nabla^2\Phi=4\pi G\rho_{\mathrm{eff}}
 $$
 
-The energy term and the trace term combine into a sum in which the pressures enter with the same sign as the energy. For a static, weak gravitational field, the time-time curvature is *R*₀₀ ≈ ∇²Φ/*c*². Equating the two sides gives
+but with a new effective mass density:
 
 $$
-\nabla^2\Phi=4\pi G\,\frac{\varepsilon+p_x+p_y+p_z}{c^2}
+\rho_{\mathrm{eff}}=\frac{\varepsilon+p_x+p_y+p_z}{c^2}
 $$
 
-Compare this with Newton's equation. The source density is now (*ε* + *p*ₓ + *p*ᵧ + *p*_z)/*c*², and for isotropic pressure (*ε* + 3*p*)/*c*². The factor three counts the three spatial directions. For ordinary matter the pressure term is negligible. For radiation it is as large as the energy term. This is a weak-field, static result, not a general local mass density for arbitrary spacetimes.
-
+Energy density is no longer the only source. Pressure and tension in all three spatial directions contribute as well.
 ## Turn Matter into Light
 
 Let's do a thought experiment. Imagine a closed, reflecting spherical box containing matter and antimatter at nearly zero pressure. A distant observer monitors its gravitational attraction using a small test mass.
@@ -166,7 +176,9 @@ $$
 \int_{\rm wall}(p_r+p_\theta+p_\phi)\,dV=-2\tau A=-4\pi pR^3=-3pV=-E
 $$
 
-using *V* = 4π*R*³/3. The trace is independent of the orientation of our local axes. The two tangential tensions together contribute exactly the negative of the extra pressure term of the radiation.
+using *V* = 4π*R*³/3. The trace is independent of the orientation of our local axes. 
+
+Notice something interesting here. We are integrating the tension over a surface, yet the result scales with the volume. Two factors of R come from the surface area. The third comes from the curvature of the shell: the larger the sphere, the greater the tangential tension needed to counteract the same radial pressure. It is this geometric relationship that allows the stresses on the surface to compensate for the pressure throughout the volume.
 
 ## Wall Tension Cancels the Doubling
 
@@ -195,9 +207,15 @@ This does not require the stresses to cancel at every point. Nor does it imply t
 
 ## What the Result Means
 
-Pressure gravitates. The cancellation of the integrated contribution does not mean the interior is unaffected. The stresses inside the box still curve spacetime; what the integral shows is that the leading, monopole gravitational field measured by a distant observer is set by the total energy of the complete system.
+Pressure gravitates. The cancellation of the integrated contribution does not mean that the interior is unaffected. The radiation pressure and the tension in the walls still contribute to the curvature of spacetime. But for a distant observer, the leading contribution to the gravitational field remains unchanged.
 
-Birkhoff's theorem does not say that the interior of a spherical object can be ignored, that the interior must be static, or that the result holds only in weak fields. It says something narrower and more general. Any spherically symmetric, asymptotically flat solution of Einstein's vacuum equations (with zero cosmological constant) is locally Schwarzschild [4]. The exterior therefore depends on a single parameter, the mass, however the matter inside is arranged or moving. In strong gravity that parameter is the total energy seen from infinity, including gravitational binding, not the sum of local energies.
+So, can an observer outside our spherical box tell whether it contains matter or radiation by measuring its gravitational field? And is our conclusion limited to weak gravity?
+
+General relativity gives us a remarkably powerful answer through Birkhoff's theorem [4]. The theorem states that any spherically symmetric vacuum solution of Einstein's equations, with zero cosmological constant, is locally described by the Schwarzschild solution. The geometry outside our spherical box is therefore characterized by a single parameter: its gravitational mass.
+
+As long as we preserve spherical symmetry and the total gravitational mass, the observer outside the box cannot distinguish between matter and radiation by measuring the exterior gravitational field. This holds even in strong gravity, where the gravitational mass corresponds to the total energy measured at infinity, including gravitational binding effects.
+
+The distribution of energy and stresses inside the box has changed, but the spacetime geometry outside has not.
 
 > **The total energy determines the gravitational mass of the complete system. But to understand how that result emerges from Einstein's equations, we must account for both the radiation and the stresses that confine it.**
 
